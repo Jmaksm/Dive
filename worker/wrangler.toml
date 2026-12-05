@@ -1,0 +1,7 @@
+name = "dive-ai-channel-api"
+main = "src/index.js"
+compatibility_date = "2026-12-05"
+
+[vars]
+# Replace with the full origin of the GitHub Pages site, with no trailing slash.
+ALLOWED_ORIGINS = "https://YOUR-USERNAME.github.io"
