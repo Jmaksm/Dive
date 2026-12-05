@@ -96,7 +96,7 @@
       transform: translateY(-7px) rotate(-0.6deg) scale(1.018);
       box-shadow:
         -10px 22px 38px rgba(3, 12, 26, 0.52),
-        0 0 24px rgba(165, 232, 245, 0.24);
+        0 0 24px rgba(165, 197, 245, 0.24);
     }
 
     /* Custom Subtle Scrollbar */
@@ -107,7 +107,7 @@
       background: #061224;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(145, 206, 219, 0.32);
+      background: rgba(145, 178, 219, 0.32);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
@@ -116,13 +116,13 @@
 
     /* A quiet editorial layer over the illustrated ocean. */
     [hidden] { display: none !important; }
-    ::selection { background: #b3d9c5; color: #142b2e; }
+    ::selection { background: #b3ccd9; color: #142b2e; }
     #top-navbar { padding-top: 1.15rem; padding-bottom: 1.15rem; }
     .dive-logo-button { display: inline-flex; align-items: center; border: 0; padding: 0; background: transparent; }
     .dive-brand-logo { display: block; width: clamp(80px, 7vw, 105px); height: auto; filter: brightness(0) invert(1) drop-shadow(0 1px 5px rgba(0, 12, 24, .45)); transition: opacity .2s ease; }
     .dive-logo-button:hover .dive-brand-logo { opacity: .82; }
     #brand-title { letter-spacing: -.04em; font-size: 1.55rem; }
-    #brand-emblem { border-radius: 50%; background: #173b3c; color: #d1ebd6; box-shadow: 0 4px 16px #173b3c26; }
+    #brand-emblem { border-radius: 50%; background: #173b3c; color: #d1ddeb; box-shadow: 0 4px 16px #173b3c26; }
     #hero-surface { padding-top: clamp(9rem, 16vh, 12rem); padding-bottom: 5rem; }
     #hero-surface h1 { font-size: clamp(3.9rem, 8vw, 7rem); line-height: .95; letter-spacing: -.055em; }
     #hero-surface h1 span.italic { color: #225b54; }
@@ -144,7 +144,7 @@
     #view-bookcase h1 { font-size: clamp(3.4rem, 7vw, 5.4rem); letter-spacing: -.045em; }
     #view-bookcase .deep-water-glass { background: rgba(5, 22, 38, .88); border-color: rgba(188,227,226,.22); box-shadow: 0 14px 40px rgba(0, 8, 20, .42); }
     #view-bookcase h1, #view-bookcase h2, #view-bookcase h3 { text-shadow: 0 2px 16px rgba(0, 8, 20, .9); }
-    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #95d7c8; outline-offset: 3px; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #95b6d7; outline-offset: 3px; }
     @media (max-width: 640px) {
       #hero-surface { padding-top: 8rem; }
       #hero-surface h1 { font-size: clamp(3.6rem, 13vw, 5rem); }
@@ -228,7 +228,7 @@
     .channel-row,.resource-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
     .channel-link,.resource-link { min-width:0; text-decoration:none; color:#f2fcfa; border:1px solid rgba(192,236,236,.16); background:rgba(5,26,42,.62); border-radius:18px; transition:background .2s, border-color .2s, transform .2s; }
     .channel-link { display:flex; align-items:center; gap:.8rem; padding:1rem; }
-    .channel-link:hover,.resource-link:hover { background:rgba(19,58,73,.76); border-color:rgba(175,236,230,.45); transform:translateY(-2px); }
+    .channel-link:hover,.resource-link:hover { background:rgba(19,58,73,.76); border-color:rgba(175, 201, 236, 0.45); transform:translateY(-2px); }
     .channel-avatar { position:relative; display:grid; place-items:center; flex:none; width:46px; height:46px; border-radius:50%; overflow:hidden; color:#d3f2f9; background:linear-gradient(145deg,#356d78,#112e46); font:600 .8rem Inter,system-ui,sans-serif; }
     .channel-avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .channel-name { min-width:0; font:600 .86rem/1.35 Inter,system-ui,sans-serif; overflow-wrap:anywhere; }
