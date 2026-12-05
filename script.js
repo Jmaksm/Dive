@@ -1816,7 +1816,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
     let resourceRequestVersion = -1;
     // Set this to the deployed Cloudflare Worker URL. The YouTube API key stays
     // in the Worker secret store and is never sent to visitors' browsers.
-    const CHANNEL_API_URL = '';
+    const CHANNEL_API_URL = 'https://dive-ai-channel-api.dive-ai.workers.dev';
     let channelRequestSequence = 0;
     function resourceApi(base, params) {
       const query = new URLSearchParams({...params, format:'json', origin:'*'});
