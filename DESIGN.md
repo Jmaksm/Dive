@@ -46,4 +46,4 @@ Examples of the collaboration:
 
 1. Julia asked for a scroll-driven diving darkening and smoothing the transition into deeper water. Codex revised animation and layout code through design iterations, while the ocean imagery and scrolling behavior remained part of the interface.
 2. Julia requested a small sailing ASCII boat and fading text. Codex helped with the components implementation and adjusted the boat, pacing, and ending in response to Julia's design requirements.
-3. Codex produced simplified previews of different layouts and proposed shattered-screen transition with twinkles (w while they were rejected, it informed brainstorming and accelerated choosing a visual direction of the website).
+3. Codex produced simplified previews of different layouts and proposed shattered-screen transition with twinkles (while these were rejected, the process was a part of brainstorming and accelerated choosing a visual direction of the website).
