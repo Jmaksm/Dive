@@ -1,5 +1,5 @@
 /* Account dialog styling was developed with ChatGPT. */
-/* A calm, self-contained aquarium for the account dialog. */
+/* Layout and visual styles for account and streak dialogs. */
 .dive-aquarium {
   width: min(100%, 32rem);
   margin: 1.5rem auto 1rem;
@@ -19,7 +19,6 @@
   white-space: pre;
   text-shadow: 0 0 8px rgba(161, 234, 255, .4);
 }
-.aquarium-fish { color: #ff945b; text-shadow: 0 0 9px rgba(255, 113, 62, .5); }
 .dive-account-controls { display:flex; align-items:center; gap:.45rem; }
 .dive-account-control { border:1px solid rgba(215,244,246,.32); border-radius:999px; background:rgba(4,24,38,.76); color:#edf9fa; padding:.5rem .75rem; font:500 12px/1.2 Inter,system-ui,sans-serif; cursor:pointer; white-space:nowrap; }
 .dive-account-control:hover { background:rgba(14,63,79,.92); }
