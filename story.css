@@ -1,3 +1,4 @@
+/* The following animation was generated with the help of ChatGPT and then modified to display a short story */
 /* Scroll-driven story overlay */
 .dive-story[hidden] { display:none !important; }
 .dive-story { position:fixed; inset:0; z-index:1000; background:#020813; color:#f1f7f6; opacity:1; transition:opacity 1.2s ease; }
