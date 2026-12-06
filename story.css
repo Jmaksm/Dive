@@ -1,3 +1,4 @@
+/* Scroll-driven story styling was developed with ChatGPT. */
 /* Scroll-driven story overlay; the existing page stays underneath. */
 .dive-story[hidden] { display:none !important; }
 .dive-story { position:fixed; inset:0; z-index:1000; background:#020813; color:#f1f7f6; opacity:1; transition:opacity 1.2s ease; }
@@ -31,3 +32,4 @@
   48% { opacity:1; text-shadow:0 0 9px rgba(159,246,231,.9),0 1px 6px rgba(0,18,35,.8); }
 }
 @media(prefers-reduced-motion:reduce) { .dive-story-label { animation:none; opacity:1; } }
+

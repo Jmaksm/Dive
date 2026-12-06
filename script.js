@@ -1,3 +1,5 @@
+    // Portions of the learning-path logic and ASCII animations were developed with ChatGPT.
+    // See DESIGN.md for the scope and limitations of this collaboration.
     // =========================================================================
     // CONFIGURATION & STATE
     // =========================================================================
@@ -2327,3 +2329,4 @@ window.DiveAccountBridge = {
   },
   async reset() { state.currentLevel = 0; state.targetLevel = 2; renderLevelSelectors(); updateSwimSpanUI(); document.getElementById('topic-input').value = 'Quantum Physics'; await fetchReadingPath('Quantum Physics'); }
 };
+

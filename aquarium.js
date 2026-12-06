@@ -1,4 +1,4 @@
-/* The aquarium is decorative; account and streak data are supplied separately. */
+/* This decorative aquarium experiment was generated with ChatGPT. Account data is supplied separately. */
 window.createDiveAquarium = function createDiveAquarium(container) {
   const width = 43, height = 15;
   const waterChars = ['~', '.', ':', '+', '*', ' '];
@@ -33,3 +33,4 @@ window.createDiveAquarium = function createDiveAquarium(container) {
   function stop() { clearInterval(timer); timer = null; }
   return { start, stop };
 };
+

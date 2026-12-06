@@ -1,3 +1,4 @@
+// Account and streak scaffolding was generated with ChatGPT and subsequently revised.
 (() => {
   const nav = document.querySelector('#top-navbar nav');
   if (!nav) return;
@@ -272,3 +273,4 @@
     }
   };
 })();
+
