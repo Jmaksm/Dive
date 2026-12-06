@@ -119,8 +119,8 @@
   }
 
   const controls = document.createElement('div');
-  controls.className = 'dive-account-controls';
-  controls.innerHTML = `<button id="dive-checkin" class="dive-account-control" type="button" hidden>I learned today</button>
+  controls.className = 'dive-account-controls';<button id="dive-checkin" class="dive-account-control" type="button" style="display:flex;flex-direction:column;align-items:center;line-height:1.15;padding-top:5px;padding-bottom:5px;" hidden><span>I showed up today</span><span style="font-size:0.65rem;opacity:0.78;font-weight:400;">(even if hardly ;)</span></button>
+  controls.innerHTML = `
     <button id="dive-streak-button" class="dive-account-control dive-aquarium-button" type="button" aria-label="Open your learning streak"><span class="dive-aquarium-mini" aria-hidden="true">✦*</span><span id="dive-streak-badge">0</span><span>days</span></button>
     <button id="dive-account-button" class="dive-account-control" type="button">Log in</button>`;
   nav.append(controls);
@@ -188,7 +188,9 @@
     $('dive-account-email').textContent = user?.email || '';
     $('dive-checkin').hidden = !user;
     $('dive-checkin').disabled = days.includes(today);
-    $('dive-checkin').textContent = days.includes(today) ? 'Learned today ✓' : 'I learned today';
+    $('dive-checkin').innerHTML = days.includes(today)
+  ? '<span>Showed up today ✓</span><span style="font-size:0.65rem;opacity:0.78;font-weight:400;">(even if hardly ;)</span>'
+  : '<span>I showed up today</span><span style="font-size:0.65rem;opacity:0.78;font-weight:400;">(even if hardly ;)</span>';
   }
 
   function message(text) { $('dive-account-message').textContent = text; }
