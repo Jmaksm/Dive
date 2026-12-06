@@ -1,4 +1,3 @@
-// Account and streak scaffolding was generated with ChatGPT and subsequently revised.
 (() => {
   const nav = document.querySelector('#top-navbar nav');
   if (!nav) return;
@@ -52,7 +51,6 @@
 
       const grid = Array.from({ length: H }, () => Array(W).fill(null));
 
-      // Update rockets
       rockets = rockets.filter(r => {
         r.y += r.vy;
         const gx = Math.round(r.x);
@@ -68,11 +66,10 @@
         return true;
       });
 
-      // Update sparks
       sparks = sparks.filter(s => {
         s.x += s.vx;
         s.y += s.vy;
-        s.vy += 0.045; // gravity
+        s.vy += 0.045;
         s.vx *= 0.96;
         s.life--;
 
@@ -86,7 +83,6 @@
         return s.life > 0;
       });
 
-      // Render HTML frame
       let html = '';
       for (let y = 0; y < H; y++) {
         for (let x = 0; x < W; x++) {
