@@ -7,9 +7,6 @@
 .dive-story-track { position:relative; height:1100vh; }
 .dive-story-stage { position:sticky; top:0; height:100vh; overflow:hidden; isolation:isolate; pointer-events:none; }
 .dive-story-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
-.dive-story-stars { position:absolute; inset:0; pointer-events:none; }
-.dive-story-stars span { position:absolute; left:var(--x); top:var(--y); color:#ccf3ef; font:400 13px/1 Georgia,serif; text-shadow:0 0 9px rgba(153,232,227,.65); opacity:.32; animation:story-twinkle 6s ease-in-out var(--delay) infinite; }
-@keyframes story-twinkle { 0%,100% { opacity:.18; transform:scale(.8); } 50% { opacity:.66; transform:scale(1.12); } }
 .dive-story-close { position:absolute; top:clamp(1.2rem,4vh,2.5rem); right:clamp(1.2rem,4vw,3rem); z-index:4; border:1px solid rgba(206,239,237,.28); border-radius:999px; background:rgba(3,15,24,.5); color:#dbefec; padding:.6rem 1rem; font:500 12px/1.2 Inter,system-ui,sans-serif; letter-spacing:.04em; cursor:pointer; pointer-events:auto; }
 .dive-story-close:hover { background:rgba(42,79,87,.6); }
 .dive-story-kicker { position:absolute; top:clamp(1.4rem,4vh,2.6rem); left:clamp(1.2rem,4vw,3rem); color:rgba(180,224,222,.66); font:500 10px/1.4 Inter,system-ui,sans-serif; letter-spacing:.22em; text-transform:uppercase; }
@@ -23,7 +20,7 @@
 .dive-story-progress { display:none; }
 .dive-story-progress span { display:block; width:100%; height:100%; background:#9ae7dd; transform-origin:left; transform:scaleX(0); }
 @media(max-width:600px) { .dive-story-copy { width:86vw; top:17%; } .dive-story-line { font-size:clamp(1.3rem,5.7vw,2.1rem); } .dive-story-line.final { font-size:clamp(2rem,8vw,3.4rem); } }
-@media(prefers-reduced-motion:reduce) { .dive-story,.dive-story-prompt,.dive-story-line { transition:none; } .dive-story-stars span { animation:none; opacity:.32; } }
+@media(prefers-reduced-motion:reduce) { .dive-story,.dive-story-prompt,.dive-story-line { transition:none; } }
 
 /* A quiet hint under the logo, with reduced-motion support. */
 .dive-logo-button { flex-direction:column; align-items:flex-start; gap:.15rem; }
