@@ -90,4 +90,4 @@ Specific examples of that collaborations include:
 
 1. **The scrolling descent.** I asked for the page to become darker more smoothly than initial fading as the learner moved through the path. Codex suggested and revised animation. I continued to direct the visual changes, including the transition into deeper water.
 2. **The backstory.** I asked for an ASCII boat ideas and text that appeared as the user scrolled. Codex helped implement and revise those components, their pacing, and transition back to the main page.
-3. **Visual exploration.** Codex produced alternative previews and suggested effects including a shattered-screen transitions. While I rejected those effects for the project's direction, these previews helped me decide how I wanted the story to unveil to cheer up the user - my bad: the brave diver.
+3. **Visual exploration.** Codex produced alternative previews and suggested effects including a shattered-screen transitions. While I rejected those effects for the project's direction, these previews helped me decide how I wanted the story to unveil to cheer up the user - my bad: the Brave Diver.
