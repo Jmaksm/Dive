@@ -1,9 +1,12 @@
+  const apiKey = ""; 
+
     const LEVELS = [
       'Hardly heard of it',
       'Curious beginner',
       'Intermediate',
       'The frontier'
     ];
+
     const DEPTH_STAGE_METADATA = [
       {
         stageNumber: "Stage 01",
@@ -34,49 +37,50 @@
         palette: ["#cbd7e8", "#b2c4de"]
       }
     ];
-    // Curated books: stage, title, author, ISBN, pages
-const CURATED_PRESETS = Object.fromEntries(Object.entries({
-  "quantum physics": [
-    [0,"Seven Brief Lessons on Physics","Carlo Rovelli","9780399184413",96,"Intuitive introduction to modern physics."],
-    [0,"Something Deeply Hidden","Sean Carroll","9781524743017",368,"Explore quantum interpretations and measurement."],
-    [1,"QED: The Strange Theory of Light and Matter","Richard P. Feynman","9780691164090",192,"Visualize light and matter."],
-    [1,"Quantum Mechanics: The Theoretical Minimum","Leonard Susskind & Art Friedman","9780465062904",384,"Learn quantum mechanics through mathematics."],
-    [2,"Principles of Quantum Mechanics","R. Shankar","9780306447907",676,"Build rigorous quantum foundations."],
-    [2,"Modern Quantum Mechanics","J. J. Sakurai & Jim Napolitano","9781108473224",566,"Master symmetry and angular momentum."],
-    [3,"Quantum Computation and Quantum Information","Michael A. Nielsen & Isaac L. Chuang","9781107002173",702,"Explore quantum computing and information."],
-    [3,"The Road to Reality","Roger Penrose","9780679776314",1136,"Investigate the mathematics of reality."]
-  ],
-  "jazz piano": [
-    [0,"How to Listen to Jazz","Ted Gioia","9780465093472",272,"Learn to listen to jazz."],
-    [0,"The Jazz Piano Book","Mark Levine","9780961470159",318,"Build practical jazz piano skills."],
-    [1,"The Jazz Theory Book","Mark Levine","9781883217044",522,"Connect harmony, chords, and improvisation."],
-    [1,"Metaphors for the Musician","Randy Halberstadt","9781883217129",320,"Develop voicings and practice habits."],
-    [2,"Voicings for Jazz Keyboard","Frank Mantooth","9780793534852",88,"Expand your jazz keyboard voicings."],
-    [2,"Thinking in Jazz","Paul F. Berliner","9780226043814",902,"Understand how improvisers think."],
-    [3,"The Lydian Chromatic Concept of Tonal Organization","George Russell","9780970373908",276,"Explore modal jazz foundations."],
-    [3,"Forward Motion","Hal Galper","9781883217419",168,"Refine jazz phrasing and rhythm."]
-  ],
-  "roman law": [
-    [0,"SPQR: A History of Ancient Rome","Mary Beard","9781631492228",608,"Explore Roman politics and society."],
-    [0,"Roman Law: A Very Short Introduction","David Johnston","9780198817666",160,"Start with Roman legal foundations."],
-    [1,"The Institutes of Justinian","Justinian I (trans. J.B. Moyle)","9781584771746",256,"Read Roman law’s foundational textbook."],
-    [1,"Roman Law in Context","David Johnston","9780521639613",170,"See Roman law in context."],
-    [2,"Textbook on Roman Law","Andrew Borkowski & Paul du Plessis","9780198848011",448,"Study legal reasoning and obligations."],
-    [2,"The Spirit of Roman Law","Alan Watson","9780820331652",264,"Understand Roman law’s underlying logic."],
-    [3,"The Digest of Justinian (Vol. 1)","ed. Alan Watson & Theodor Mommsen","9780812216363",560,"Read foundational Roman legal texts."],
-    [3,"A History of Roman Legal Science","Fritz Schulz","9780198251040",374,"Trace legal science’s development."]
-  ],
-  "marine biology": [
-    [0,"The Soul of an Octopus","Sy Montgomery","9781451697728",272,"Discover octopuses’ inner lives."],
-    [0,"The Sea Around Us","Rachel Carson","9780195069976",288,"Explore the ocean through storytelling."],
-    [1,"Marine Biology: Function, Biodiversity, Ecology","Jeffrey S. Levinton","9780197552599",608,"Connect marine organisms and ecosystems."],
-    [1,"The Extreme Life of the Sea","Stephen R. Palumbi & Anthony R. Palumbi","9780691169811",240,"Discover survival in extreme seas."],
-    [2,"Biological Oceanography","Charles B. Miller & Patricia A. Wheeler","9781444333022",480,"Study plankton and marine ecosystems."],
-    [2,"Deep-Sea Biology: A Natural History of Organisms at the Deep-Sea Floor","John D. Gage & Paul A. Tyler","9780521336659",524,"Understand life on the seafloor."],
-    [3,"Dynamics of Marine Ecosystems","Kenneth H. Mann & John R. N. Lazier","9781405111188",512,"Explore ocean dynamics and ecosystems."],
-    [3,"Marine Ecological Processes","Ivan Valiela","9780387280349",686,"Study marine ecology and biogeochemistry."]
-  ]
-}).map(([topic, books]) => [topic, books.map(([stageIndex, title, author, isbn, pages, reason]) => ({stageIndex, title, author, isbn, pages, reason}))]));
+
+    const CURATED_PRESETS = {
+      "quantum physics": [
+        { stageIndex: 0, title: "Seven Brief Lessons on Physics", author: "Carlo Rovelli", isbn: "9780399184413", pages: 96, reason: "Intuitive introduction to modern physics." },
+        { stageIndex: 0, title: "Something Deeply Hidden", author: "Sean Carroll", isbn: "9781524743017", pages: 368, reason: "Explore quantum interpretations and measurement." },
+        { stageIndex: 1, title: "QED: The Strange Theory of Light and Matter", author: "Richard P. Feynman", isbn: "9780691164090", pages: 192, reason: "Visualize light and matter." },
+        { stageIndex: 1, title: "Quantum Mechanics: The Theoretical Minimum", author: "Leonard Susskind & Art Friedman", isbn: "9780465062904", pages: 384, reason: "Learn quantum mechanics through mathematics." },
+        { stageIndex: 2, title: "Principles of Quantum Mechanics", author: "R. Shankar", isbn: "9780306447907", pages: 676, reason: "Build rigorous quantum foundations." },
+        { stageIndex: 2, title: "Modern Quantum Mechanics", author: "J. J. Sakurai & Jim Napolitano", isbn: "9781108473224", pages: 566, reason: "Master symmetry and angular momentum." },
+        { stageIndex: 3, title: "Quantum Computation and Quantum Information", author: "Michael A. Nielsen & Isaac L. Chuang", isbn: "9781107002173", pages: 702, reason: "Explore quantum computing and information." },
+        { stageIndex: 3, title: "The Road to Reality", author: "Roger Penrose", isbn: "9780679776314", pages: 1136, reason: "Investigate the mathematics of reality." }
+      ],
+      "jazz piano": [
+        { stageIndex: 0, title: "How to Listen to Jazz", author: "Ted Gioia", isbn: "9780465093472", pages: 272, reason: "Learn to listen to jazz." },
+        { stageIndex: 0, title: "The Jazz Piano Book", author: "Mark Levine", isbn: "9780961470159", pages: 318, reason: "Build practical jazz piano skills." },
+        { stageIndex: 1, title: "The Jazz Theory Book", author: "Mark Levine", isbn: "9781883217044", pages: 522, reason: "Connect harmony, chords, and improvisation." },
+        { stageIndex: 1, title: "Metaphors for the Musician", author: "Randy Halberstadt", isbn: "9781883217129", pages: 320, reason: "Develop voicings and practice habits." },
+        { stageIndex: 2, title: "Voicings for Jazz Keyboard", author: "Frank Mantooth", isbn: "9780793534852", pages: 88, reason: "Expand your jazz keyboard voicings." },
+        { stageIndex: 2, title: "Thinking in Jazz", author: "Paul F. Berliner", isbn: "9780226043814", pages: 902, reason: "Understand how improvisers think." },
+        { stageIndex: 3, title: "The Lydian Chromatic Concept of Tonal Organization", author: "George Russell", isbn: "9780970373908", pages: 276, reason: "Explore modal jazz foundations." },
+        { stageIndex: 3, title: "Forward Motion", author: "Hal Galper", isbn: "9781883217419", pages: 168, reason: "Refine jazz phrasing and rhythm." }
+      ],
+      "roman law": [
+        { stageIndex: 0, title: "SPQR: A History of Ancient Rome", author: "Mary Beard", isbn: "9781631492228", pages: 608, reason: "Explore Roman politics and society." },
+        { stageIndex: 0, title: "Roman Law: A Very Short Introduction", author: "David Johnston", isbn: "9780198817666", pages: 160, reason: "Start with Roman legal foundations." },
+        { stageIndex: 1, title: "The Institutes of Justinian", author: "Justinian I (trans. J.B. Moyle)", isbn: "9781584771746", pages: 256, reason: "Read Roman law’s foundational textbook." },
+        { stageIndex: 1, title: "Roman Law in Context", author: "David Johnston", isbn: "9780521639613", pages: 170, reason: "See Roman law in context." },
+        { stageIndex: 2, title: "Textbook on Roman Law", author: "Andrew Borkowski & Paul du Plessis", isbn: "9780198848011", pages: 448, reason: "Study legal reasoning and obligations." },
+        { stageIndex: 2, title: "The Spirit of Roman Law", author: "Alan Watson", isbn: "9780820331652", pages: 264, reason: "Understand Roman law’s underlying logic." },
+        { stageIndex: 3, title: "The Digest of Justinian (Vol. 1)", author: "ed. Alan Watson & Theodor Mommsen", isbn: "9780812216363", pages: 560, reason: "Read foundational Roman legal texts." },
+        { stageIndex: 3, title: "A History of Roman Legal Science", author: "Fritz Schulz", isbn: "9780198251040", pages: 374, reason: "Trace legal science’s development." }
+      ],
+      "marine biology": [
+        { stageIndex: 0, title: "The Soul of an Octopus", author: "Sy Montgomery", isbn: "9781451697728", pages: 272, reason: "Discover octopuses’ inner lives." },
+        { stageIndex: 0, title: "The Sea Around Us", author: "Rachel Carson", isbn: "9780195069976", pages: 288, reason: "Explore the ocean through storytelling." },
+        { stageIndex: 1, title: "Marine Biology: Function, Biodiversity, Ecology", author: "Jeffrey S. Levinton", isbn: "9780197552599", pages: 608, reason: "Connect marine organisms and ecosystems." },
+        { stageIndex: 1, title: "The Extreme Life of the Sea", author: "Stephen R. Palumbi & Anthony R. Palumbi", isbn: "9780691169811", pages: 240, reason: "Discover survival in extreme seas." },
+        { stageIndex: 2, title: "Biological Oceanography", author: "Charles B. Miller & Patricia A. Wheeler", isbn: "9781444333022", pages: 480, reason: "Study plankton and marine ecosystems." },
+        { stageIndex: 2, title: "Deep-Sea Biology: A Natural History of Organisms at the Deep-Sea Floor", author: "John D. Gage & Paul A. Tyler", isbn: "9780521336659", pages: 524, reason: "Understand life on the seafloor." },
+        { stageIndex: 3, title: "Dynamics of Marine Ecosystems", author: "Kenneth H. Mann & John R. N. Lazier", isbn: "9781405111188", pages: 512, reason: "Explore ocean dynamics and ecosystems." },
+        { stageIndex: 3, title: "Marine Ecological Processes", author: "Ivan Valiela", isbn: "9780387280349", pages: 686, reason: "Study marine ecology and biogeochemistry." }
+      ]
+    };
+
     let requestVersion = 0;
     let state = {
       view: 'descent',
@@ -89,6 +93,10 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       bookcase: [],
       scrollProgress: 0
     };
+
+    
+    
+    
     document.addEventListener('DOMContentLoaded', async () => {
       loadBookcaseFromStorage();
       renderLevelSelectors();
@@ -101,13 +109,17 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       initHorizontalRoster();
       updateScrollAtmosphere();
       window.addEventListener('scroll', updateScrollAtmosphere, { passive: true });
+
       await fetchReadingPath(state.topic);
       if (window.DiveAccount) window.DiveAccount.start();
     });
+
     function loadBookcaseFromStorage() {
+      
       state.bookcase = [];
       updateBookcaseBadge();
     }
+
     function saveBookcaseToStorage() {
       try {
         localStorage.setItem('dive_ai_bookcase_v1', JSON.stringify(state.bookcase));
@@ -115,10 +127,18 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       updateBookcaseBadge();
       if (window.DiveAccount) window.DiveAccount.onLocalChange();
     }
+
     function updateBookcaseBadge() {
       const badge = document.getElementById('nav-bookcase-count');
       if (badge) badge.textContent = state.bookcase.length;
     }
+
+    
+    
+    
+    
+    
+    // This interaction was developed with help from ChatGPT.
     const asciiPointer = {x: -1000, y: -1000, active: false, revision: 0};
     function initAsciiInteraction() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -135,6 +155,9 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       document.addEventListener('pointerleave', clear);
       window.addEventListener('blur', clear);
     }
+    
+    
+    // This character palette was developed with help from ChatGPT.
     const asciiPalettes = [
       ['.', ',', "'", '`'],
       [':', ';', '-', '~'],
@@ -148,6 +171,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       const seed = Math.abs(Math.imul(x + 11, 73) ^ Math.imul(y + 17, 151));
       return palette[seed % palette.length];
     }
+
     function asciiCursorRipple(x, y, now) {
       if (!asciiPointer.active) return null;
       const dx = x - asciiPointer.x, dy = y - asciiPointer.y;
@@ -156,6 +180,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       const distance = Math.hypot(dx, dy);
       if (distance >= radius) return null;
       const t = 1 - distance / radius;
+      
       const strength = t * t * (3 - 2 * t);
       const pulse = Math.sin(now * .0025 - distance * .045);
       const shift = strength * (3.5 + pulse * 1.5);
@@ -163,6 +188,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
               dy: distance ? dy / distance * shift : 0,
               strength};
     }
+
+    
     function initAsciiOceanEngine() {
       const canvas = document.getElementById('ascii-ocean-canvas');
       const ctx = canvas.getContext('2d');
@@ -189,6 +216,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         lastFrame = now;
         const time = reducedMotion ? 0 : now / 4500;
         const depth = state.view === 'bookcase' ? .9 : state.scrollProgress;
+        
+        
         const descent = state.view === 'bookcase' ? 1 : Math.max(0, Math.min(1, window.scrollY / (height * 1.82)));
         const easedDepth = descent * descent * (3 - 2 * descent);
         const bg = ctx.createLinearGradient(0, 0, 0, height);
@@ -221,6 +250,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
             const symbol = chooseAsciiGlyph(brightness, col, row);
             const px = x + dx / 2, py = y + dy / 2;
             const ripple = reducedMotion ? null : asciiCursorRipple(px, py, now);
+            
+            
             const mix = (ripple?.strength || 0) * .28;
             const r = Math.round(base[0] + (167 - base[0]) * mix);
             const g = Math.round(base[1] + (243 - base[1]) * mix);
@@ -234,6 +265,9 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       }
       requestAnimationFrame(draw);
     }
+
+    
+    
     function initBookcaseOcean() {
       const canvas = document.getElementById('ascii-bookcase-canvas');
       const ctx = canvas.getContext('2d');
@@ -256,7 +290,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         const ratio = Math.max(width / source.width, height / source.height);
         const sw = width / ratio, sh = height / ratio;
         const sx = (source.width - sw) / 2, sy = (source.height - sh) / 2;
-        const dx = 8, dy = 12;
+        const dx = width < 600 ? 8 : 8, dy = 12;
         const cols = Math.ceil(width / dx), rows = Math.ceil(height / dy);
         sampler.width = cols; sampler.height = rows;
         sampleCtx.drawImage(source, sx, sy, sw, sh, 0, 0, cols, rows);
@@ -299,6 +333,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         glow.addColorStop(.5, 'rgba(39, 163, 185, .05)');
         glow.addColorStop(1, 'rgba(5, 32, 48, 0)');
         ctx.fillStyle = glow; ctx.fillRect(0,0,width,height);
+        
         ctx.fillStyle = 'rgba(2, 12, 24, .48)'; ctx.fillRect(0, 0, width, height);
         ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
         ctx.textAlign = 'center';
@@ -312,6 +347,9 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       }
       requestAnimationFrame(frame);
     }
+
+    
+    
     function initAsciiSurface() {
       const canvas = document.getElementById('ascii-surface-canvas');
       const ctx = canvas.getContext('2d');
@@ -346,6 +384,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         const data = sampleContext.getImageData(0, 0, cols, rows).data;
         samples = [];
         for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+          // The photograph's water begins at y=380 of 816. Sampling in
+          // source coordinates keeps the sky clear at every screen shape.
           const imageY = sy + (y + .5) * sh / rows;
           const horizonY = source.height * (380 / 816);
           if (imageY < horizonY + 7 * sh / height) continue;
@@ -354,6 +394,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
           const char = chooseAsciiGlyph(luminance / 255, x, y);
           const warm = luminance > 205 && y > rows * .42;
           const color = warm ? '255, 232, 183' : (y > rows * .58 ? '149, 241, 248' : '216, 240, 255');
+          
+          
           const seed = (Math.imul(x + 13, 73856093) ^ Math.imul(y + 19, 19349663)) >>> 0;
           const sparkle = luminance > 80 && seed % 3 === 0;
           const phase = (seed % 6283) / 1000;
@@ -367,6 +409,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         if (width !== lastWidth || height !== lastHeight) setup();
         const scroll = window.scrollY || 0;
         const surfaceVisible = loaded && state.view === 'descent' && scroll * .55 < height;
+        
+        
         const rippleFrame = surfaceVisible && !reduceSurfaceMotion && now - lastRippleFrame >= (asciiPointer.active ? 75 : 100);
         const pointerChanged = asciiPointer.revision !== lastPointerRevision;
         if (scroll !== lastScroll || state.view !== lastView || pointerChanged || rippleFrame) {
@@ -397,7 +441,11 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
               ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
               for (const point of samples) {
                 const px = point.x * 9 + 4, py = point.y * 13 + 6;
+                
+                
                 const ripple = reduceSurfaceMotion ? null : asciiCursorRipple(px, py - shift, now);
+                
+                
                 const wave = reduceSurfaceMotion ? 0 : (
                   Math.sin(point.x * .12 + point.y * .31 - now * .0018) +
                   Math.sin(point.x * .045 - point.y * .23 - now * .0011)
@@ -414,6 +462,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
                 ctx.fillStyle = `rgba(${point.color}, ${opacity})`;
                 ctx.fillText(glyph, px + waveDrift + (ripple?.dx || 0), py + (ripple?.dy || 0));
               }
+              
+              
               const progress = Math.min(1, shift / height);
               const blend = progress * progress * (3 - 2 * progress);
               const feather = height * (.38 + .4 * blend);
@@ -437,6 +487,9 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       setup();
       requestAnimationFrame(draw);
     }
+
+    
+    
     function initAsciiCreatures() {
       const canvas = document.getElementById('ascii-creatures-canvas');
       const ctx = canvas.getContext('2d');
@@ -532,6 +585,12 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       }
       requestAnimationFrame(draw);
     }
+
+    
+
+    
+    
+    
     function lerpColor(hex1, hex2, t) {
       const c1 = parseInt(hex1.slice(1), 16);
       const c2 = parseInt(hex2.slice(1), 16);
@@ -542,11 +601,13 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       const b = Math.round(b1 + (b2 - b1) * t);
       return `rgb(${r}, ${g}, ${b})`;
     }
+
     function updateScrollAtmosphere() {
       const root = document.documentElement;
       const gauge = document.getElementById('depth-gauge');
       const btnDescent = document.getElementById('nav-btn-descent');
       const btnBookcase = document.getElementById('nav-btn-bookcase');
+
       if (state.view === 'bookcase') {
         state.scrollProgress = 0.88;
         root.style.setProperty('--ink-primary', '#f4f6f0');
@@ -556,9 +617,12 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         root.style.setProperty('--glass-border', 'rgba(186, 230, 253, 0.22)');
         return;
       }
+
       const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
       state.scrollProgress = progress;
+
+      
       const isDeep = progress > 0.24;
       if (!isDeep) {
         root.style.setProperty('--ink-primary', '#f4f9f4');
@@ -581,10 +645,13 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         btnDescent.classList.add('bg-white', 'text-slate-900');
         btnBookcase.style.color = '#f4f6f0';
       }
+
+      
       const gaugeFill = document.getElementById('depth-gauge-progress');
       if (gaugeFill) {
         gaugeFill.style.height = `${Math.round(progress * 94)}%`;
       }
+
       const activeIdx = progress < 0.22 ? 0 : progress < 0.52 ? 1 : progress < 0.82 ? 2 : 3;
       document.querySelectorAll('.depth-node').forEach((btn, idx) => {
         const label = btn.querySelector('span:first-child');
@@ -602,6 +669,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         }
       });
     }
+
     function scrollToMilestone(elementId) {
       const el = document.getElementById(elementId) || document.getElementById('descent-stages-container');
       if (!el) return;
@@ -616,6 +684,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       if (last && window.rosterNavigateTo && state.books.length) window.rosterNavigateTo(last);
       else scrollToMilestone('descent-stages-container');
     }
+
     function initHorizontalRoster() {
       const section = document.getElementById('descent-stages-container');
       const pin = document.getElementById('roster-stage-pin');
@@ -669,6 +738,10 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       new MutationObserver(() => requestAnimationFrame(layout)).observe(track, {childList:true});
       requestAnimationFrame(layout);
     }
+
+    
+    
+    
     function renderLevelSelectors() {
       for (const [kind, value] of [['current', state.currentLevel], ['target', state.targetLevel]]) {
         const slider = document.getElementById(`${kind}-level-slider`);
@@ -678,10 +751,12 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         document.getElementById(`${kind}-level-badge`).textContent = LEVELS[value];
       }
     }
+
     function updateFrontierVisibility() {
       const hasVisibleBooks = state.books.some(book => book.stageIndex >= state.currentLevel && book.stageIndex <= state.targetLevel);
       document.getElementById('frontier-footer').hidden = state.isLoading || state.targetLevel !== 3 || !hasVisibleBooks;
     }
+
     function setCurrentLevel(id) {
       state.currentLevel = Math.min(state.targetLevel, Math.max(0, Math.min(3, Number(id))));
       renderLevelSelectors();
@@ -692,6 +767,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       }
       updateFrontierVisibility();
     }
+
     function setTargetLevel(id) {
       state.targetLevel = Math.max(state.currentLevel, Math.max(0, Math.min(3, Number(id))));
       renderLevelSelectors();
@@ -702,6 +778,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       }
       updateFrontierVisibility();
     }
+
     function redistributeSearchStages() {
       if (!state.isSearchResult || !state.books.length) return;
       const span = state.targetLevel - state.currentLevel + 1;
@@ -715,26 +792,35 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       });
       saveBookcaseToStorage();
     }
+
     function updateSwimSpanUI() {
       const startPct = state.currentLevel * 25;
       const endPct = (state.targetLevel + 1) * 25;
       const widthPct = Math.max(25, endPct - startPct);
+
       const bar = document.getElementById('swim-span-bar');
       bar.style.marginLeft = `${startPct}%`;
       bar.style.width = `${widthPct}%`;
+
       const stageCount = state.targetLevel - state.currentLevel + 1;
       const startName = DEPTH_STAGE_METADATA[state.currentLevel].zone;
       const endName = DEPTH_STAGE_METADATA[state.targetLevel].zone;
       const summary = stageCount === 1
         ? `Focusing on ${startName}`
         : `Charting ${stageCount} depth stages from ${startName} to ${endName}`;
+
       document.getElementById('swim-span-summary').textContent = summary;
     }
+
+    
+    
+    
     function selectQuickTopic(topic) {
       document.getElementById('topic-input').value = topic;
       state.topic = topic;
       fetchReadingPath(topic, true);
     }
+
     function handleTopicSubmit(e) {
       e.preventDefault();
       const inputVal = document.getElementById('topic-input').value.trim();
@@ -742,6 +828,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       state.topic = inputVal;
       fetchReadingPath(inputVal, true);
     }
+
     async function fetchReadingPath(topic, shouldScroll = false) {
       const requestId = ++requestVersion;
       const normalized = topic.trim().toLowerCase();
@@ -755,10 +842,13 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       if (state.view === 'bookcase') renderBookcase();
       document.getElementById('active-topic-label').textContent = topic;
       const statusEl = document.getElementById('api-status-indicator');
+
       if (shouldScroll) {
         const target = document.getElementById('descent-stages-container');
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+
+      
       if (CURATED_PRESETS[normalized]) {
         state.books = CURATED_PRESETS[normalized].map(b => ({ ...b }));
         state.isLoading = false;
@@ -769,12 +859,99 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         enrichBooksWithOpenLibrary(state.books);
         return;
       }
+
+      // This standalone file has no built-in API key. Search Open Library directly
+      // unless a developer has explicitly configured a Gemini key.
       state.isLoading = true;
-      statusEl.textContent = "Searching Open Library...";
+      statusEl.textContent = apiKey ? "Charting your path..." : "Searching Open Library...";
       renderLoadingSkeletons();
-      await fallbackToOpenLibrarySearch(topic, requestId);
+      if (!apiKey) {
+        await fallbackToOpenLibrarySearch(topic, requestId);
+        return;
+      }
+
+      try {
+        const prompt = `Curate an authoritative, real, non-fiction/educational reading curriculum for learning "${topic}" across 4 progressive depth levels:
+- stageIndex 0: Beginner / First Glimpses (accessible, intuitive overview)
+- stageIndex 1: Intermediate / Applying Concepts (practical frameworks & canonical introductions)
+- stageIndex 2: Advanced / Structural Mastery (comprehensive textbooks or deep-dive treatises)
+- stageIndex 3: Frontier / Edge of Knowledge (seminal foundational works or cutting-edge synthesis)
+
+Provide exactly 2 real, well-known published books per stage (8 books total).
+CRITICAL: Every book MUST be a real published book with its genuine, accurate 13-digit ISBN (digits only, e.g. "9780393355949"), accurate author name, realistic page count, and a specific reason of at most five words why it fits that depth stage.`;
+
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  stageIndex: { type: "INTEGER" },
+                  title: { type: "STRING" },
+                  author: { type: "STRING" },
+                  isbn: { type: "STRING" },
+                  pages: { type: "INTEGER" },
+                  reason: { type: "STRING" }
+                },
+                required: ["stageIndex", "title", "author", "isbn", "pages", "reason"]
+              }
+            }
+          }
+        };
+
+        const response = await fetchWithBackoff(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }
+        );
+
+        const data = await response.json();
+        if (requestId !== requestVersion) return;
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error("Empty response from Gemini");
+
+        const parsedBooks = JSON.parse(rawText).map(b => ({
+          ...b,
+          stageIndex: Math.min(3, Math.max(0, Number(b.stageIndex) || 0)),
+          isbn: String(b.isbn || "").replace(/[^0-9X]/gi, '') || "9780140449136",
+          pages: Number(b.pages) || 280
+        }));
+
+        state.books = parsedBooks;
+        state.isLoading = false;
+        statusEl.textContent = "Curated via Gemini & Open Library";
+        updateFrontierVisibility();
+        syncPathBooksToBookcase(state.books, topic);
+        renderStages();
+        enrichBooksWithOpenLibrary(state.books);
+
+      } catch (err) {
+        
+        if (requestId !== requestVersion) return;
+        await fallbackToOpenLibrarySearch(topic, requestId);
+      }
     }
-    // Search public catalogs
+
+    async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const res = await fetch(url, options);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res;
+        } catch (err) {
+          if (attempt === retries) throw err;
+          await new Promise(r => setTimeout(r, delay * Math.pow(2, attempt)));
+        }
+      }
+    }
+
+    // Search both public catalogs. Books without ISBNs are still valid results.
     async function searchJson(url) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 10000);
@@ -784,6 +961,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         return await response.json();
       } finally { clearTimeout(timer); }
     }
+
     async function fallbackToOpenLibrarySearch(topic, requestId) {
       const statusEl = document.getElementById('api-status-indicator');
       const encoded = encodeURIComponent(topic);
@@ -803,7 +981,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
             pages: d.volumeInfo.pageCount || null
           })) }))
       ];
-      // Respond as soon as a source has results. Distinguish a failed connection from a confirmed empty search.
+      // Respond as soon as a source has results. If both fail or are empty,
+      // distinguish a failed connection from a confirmed empty search.
       const outcomes = tasks.map(task => task.then(value => ({ ok: true, ...value }), () => ({ ok: false })));
       try {
         const first = await Promise.any(outcomes.map(async outcome => {
@@ -838,7 +1017,9 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
           : `<div class="deep-water-glass rounded-3xl p-10 text-center max-w-xl mx-auto"><h3 class="font-serif text-3xl text-white">No books found this time.</h3><p class="mt-3 text-sm text-sky-100/80">Try a broader topic or different wording.</p></div>`;
       }
     }
-    // Generate short labels from available catalog metadata
+
+    // Generate concise, grounded labels from available catalog metadata.
+    // They describe a subject or subtitle, not a verified difficulty level.
     function makeBookReason(book, topic) {
       const tidy = value => String(value || '').replace(/\s+/g, ' ').replace(/^[\s:;,\-–—]+|[\s:;,\-–—.]+$/g, '').trim();
       const titleTerms = new Set((`${topic} ${book.title || ''}`.toLowerCase().match(/[a-z0-9]{4,}/g) || []));
@@ -859,31 +1040,41 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       if (subtitleWords.length) return subtitleWords.slice(0, 5).join(' ') + '…';
       return 'Catalog details unavailable.';
     }
+
+    
     function shortBookReason(reason) {
       const text = String(reason || '').replace(/\s+/g, ' ').trim();
       if (!text) return 'Catalog details unavailable.';
       const words = text.split(' ');
       return words.length <= 5 ? text : words.slice(0, 5).join(' ').replace(/[,:;.!?\-–—]+$/, '') + '…';
     }
+
     function getBookId(book) {
       return String(book.id || book.isbn || '').replace(/[^a-zA-Z0-9_-]/g, '');
     }
+
     function syncPathBooksToBookcase(books, topic) {
       if (!Array.isArray(books) || books.length === 0) return;
+
       const existingByIsbn = new Map(state.bookcase.map(item => [getBookId(item), item]));
+
       let addedCount = 0;
       const now = Date.now();
+
       const filteredBooks = books.filter(book => {
         const sIdx = Number(book.stageIndex);
         return sIdx >= state.currentLevel && sIdx <= state.targetLevel;
       });
       const candidateBooks = filteredBooks;
+
       candidateBooks.forEach((book, idx) => {
         const cleanIsbn = String(book.isbn || '').replace(/[^0-9X]/gi, '');
         const bookId = getBookId(book);
         if (!bookId) return;
+
         const stageIdx = Math.min(3, Math.max(0, Number(book.stageIndex) || 0));
         const meta = DEPTH_STAGE_METADATA[stageIdx];
+
         if (!existingByIsbn.has(bookId)) {
           const newEntry = {
             id: bookId,
@@ -907,6 +1098,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
           if (!existing.topic && topic) existing.topic = topic;
         }
       });
+
       saveBookcaseToStorage();
       if (state.view === 'bookcase') {
         renderBookcase();
@@ -915,6 +1107,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         showToast(`Added ${addedCount} book${addedCount === 1 ? '' : 's'} to your bookcase`);
       }
     }
+
+    
     async function enrichBooksWithOpenLibrary(books) {
       const enrichmentVersion = requestVersion;
       let updatedAnyPageCount = false;
@@ -935,6 +1129,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
             }
           }
         } catch (_) {
+          
         }
       }
       if (updatedAnyPageCount && enrichmentVersion === requestVersion) {
@@ -944,10 +1139,15 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         }
       }
     }
+
+    
+    
+    
     function renderLoadingSkeletons() {
       const container = document.getElementById('stages-list');
       const activeIndices = [];
       for (let i = state.currentLevel; i <= state.targetLevel; i++) activeIndices.push(i);
+
       container.innerHTML = activeIndices.map(idx => {
         const meta = DEPTH_STAGE_METADATA[idx];
         return `
@@ -969,6 +1169,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         `;
       }).join('');
     }
+
     function formatIsbnDisplay(isbn) {
       const clean = String(isbn || '').replace(/[^0-9X]/gi, '');
       if (clean.length === 13) {
@@ -976,9 +1177,14 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       }
       return clean;
     }
+
     function isBookSaved(bookId) {
       return state.bookcase.some(b => getBookId(b) === bookId);
     }
+
+
+    // These are selected channel examples, not a ranked list of the "best".
+    // Other topics search public Wikidata records and never fabricate channels.
     const selectedChannels = {
       'quantum physics': [
         ['PBS Space Time','UC7_gcs09iThXybpVgjHZ_7g'],
@@ -1020,6 +1226,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       ]
     };
     let resourceRequestVersion = -1;
+    // Set this to the deployed Cloudflare Worker URL. The YouTube API key stays
+    // in the Worker secret store and is never sent to visitors' browsers.
     const CHANNEL_API_URL = 'https://dive-ai-channel-api.dive-ai.workers.dev';
     let channelRequestSequence = 0;
     function resourceApi(base, params) {
@@ -1104,6 +1312,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
           channels = await youtubeChannelPictures(channels);
           if (current()) renderChannels(channels, topic);
         } catch (_) {
+          
         }
       }
       return {connected:false, found:channels.length};
@@ -1130,18 +1339,22 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
           }).catch(() => { if (version === requestVersion) renderReadings([], topic); });
       }
     }
+
     function renderStages() {
       const container = document.getElementById('stages-list');
       const activeIndices = [];
       for (let i = state.currentLevel; i <= state.targetLevel; i++) {
         activeIndices.push(i);
       }
+
       container.innerHTML = activeIndices.map((stageIdx, renderOrder) => {
         const meta = DEPTH_STAGE_METADATA[stageIdx];
         const stageBooks = state.books.filter(b => b.stageIndex === stageIdx);
         const anchorId = `stage-anchor-${renderOrder}`;
+
         return `
           <div id="${anchorId}" class="scroll-mt-28">
+            <!-- Stage Header (Styled like "Stage 02 - Open sea / Applying the concepts") -->
             <div class="text-center max-w-xl mx-auto mb-12">
               <div class="text-xs font-medium tracking-[0.16em] uppercase text-sky-200/85 mb-2">
                 ${meta.stageNumber} &ndash; ${meta.zone}
@@ -1154,15 +1367,18 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
               </p>
             </div>
 
+            <!-- Floating Book Volumes Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 max-w-3xl mx-auto">
               ${stageBooks.length ? stageBooks.map((book, bIdx) => renderBookCard(book, meta, bIdx)).join('') : '<p class="col-span-full text-center text-sm text-sky-100/70">No books in this stage yet.</p>'}
             </div>
           </div>
         `;
       }).join('');
+
       if (state.books.length && !state.isLoading) ensureResources(state.topic, requestVersion);
       setTimeout(updateScrollAtmosphere, 60);
     }
+
     function renderBookCard(book, meta, idx) {
       const cleanIsbn = String(book.isbn || '').replace(/[^0-9X]/gi, '');
       const bookId = getBookId(book);
@@ -1170,8 +1386,10 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(`${book.title} ${book.author} book`)}`;
       const saved = isBookSaved(bookId);
       const [c1, c2] = meta.palette;
+
       return `
         <article class="book-card flex flex-col items-center text-center group">
+          <!-- Clickable Book Cover Volume (Opens Google Search in new tab) -->
           <a
             href="${googleSearchUrl}"
             target="_blank"
@@ -1180,11 +1398,13 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
             class="book-volume relative w-44 sm:w-48 h-64 sm:h-72 overflow-hidden block cursor-pointer select-none"
             style="background: linear-gradient(155deg, ${c1} 0%, ${c2} 100%);"
           >
+            <!-- Painterly Gouache Cloth-Bound Fallback Cover -->
             <div class="painterly-fallback absolute inset-0 p-5 flex flex-col justify-between text-left text-[#1d2b30]">
               <div>
                 <div class="font-serif text-xl leading-tight text-[#142227] line-clamp-3">${escapeHtml(book.title)}</div>
                 <div class="text-[11px] text-[#2c4047]/80 mt-2 leading-snug line-clamp-2">${escapeHtml(book.author)}</div>
               </div>
+              <!-- Soft Painted Horizon & Sun Disc -->
               <svg class="absolute inset-x-0 bottom-0 w-full h-32 pointer-events-none" viewBox="0 0 200 120" preserveAspectRatio="none">
                 <circle cx="152" cy="36" r="15" fill="#fffdf5" opacity="0.72" />
                 <path d="M0 78 Q55 58 115 76 T200 68 L200 120 L0 120 Z" fill="#1b343d" opacity="0.1" />
@@ -1195,6 +1415,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
               </div>
             </div>
 
+            <!-- Real Open Library Cover Image -->
             <img
               ${coverUrl ? `src="${coverUrl}"` : ''}
               alt="${escapeHtml(book.title)} cover"
@@ -1204,6 +1425,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
               class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 z-10" ${coverUrl ? '' : 'hidden'}
             />
 
+            <!-- Subtle Hover Google Search Pill -->
             <div class="absolute inset-x-0 bottom-0 z-20 p-2.5 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
               <span class="text-[11px] font-medium text-white flex items-center gap-1">
                 <span>Search on Google</span>
@@ -1212,6 +1434,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
             </div>
           </a>
 
+          <!-- Book Metadata Below Volume -->
           <div class="mt-5 max-w-xs space-y-1.5">
             <a
               href="${googleSearchUrl}"
@@ -1226,6 +1449,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
               ${escapeHtml(book.author)}
             </div>
 
+            <!-- ISBN & Page Count Pills -->
             <div class="pt-1 flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-sky-200/80">
               ${cleanIsbn ? `<span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 font-mono">ISBN ${formatIsbnDisplay(cleanIsbn)}</span>` : ''}
               ${book.pages ? `<span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15">${Number(book.pages)} pp.</span>` : ''}
@@ -1235,6 +1459,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
               ${escapeHtml(shortBookReason(book.reason))}
             </p>
 
+            <!-- Save to Bookcase Button -->
             <div class="pt-3">
               <button
                 type="button"
@@ -1265,6 +1490,10 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         </article>
       `;
     }
+
+    
+    
+    
     function switchView(viewName) {
       state.view = viewName;
       const descentEl = document.getElementById('view-descent');
@@ -1272,29 +1501,35 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       const gaugeEl = document.getElementById('depth-gauge');
       const btnDescent = document.getElementById('nav-btn-descent');
       const btnBookcase = document.getElementById('nav-btn-bookcase');
+
       if (viewName === 'bookcase') {
         descentEl.classList.add('hidden');
         bookcaseEl.classList.remove('hidden');
         if (gaugeEl) gaugeEl.classList.add('sm:hidden');
+
         btnBookcase.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
         btnBookcase.style.color = '#0f172a';
         btnDescent.classList.remove('bg-white', 'text-slate-900', 'bg-[#14262e]', 'text-[#f8f7f2]', 'shadow-sm');
         btnDescent.style.color = '#f4f6f0';
+
         renderBookcase();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         bookcaseEl.classList.add('hidden');
         descentEl.classList.remove('hidden');
         if (gaugeEl) gaugeEl.classList.remove('sm:hidden');
+
         btnBookcase.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
         btnDescent.classList.add('shadow-sm');
         btnDescent.style.color = '';
+
         if (state.books.length) renderStages();
         else if (state.isLoading) renderLoadingSkeletons();
       }
       updateScrollAtmosphere();
       if (window.refreshRoster) window.refreshRoster();
     }
+
     function toggleBookInBookcase(bookObj) {
       const existingIdx = state.bookcase.findIndex(b => getBookId(b) === getBookId(bookObj));
       if (existingIdx >= 0) {
@@ -1311,6 +1546,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       saveBookcaseToStorage();
       renderStages();
     }
+
     function toggleBookFinishedStatus(bookId) {
       const item = state.bookcase.find(b => getBookId(b) === bookId);
       if (!item) return;
@@ -1323,6 +1559,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
           : `Moved "${item.title}" back to Reading`
       );
     }
+
     function removeBookFromBookcase(bookId) {
       const item = state.bookcase.find(b => getBookId(b) === bookId);
       state.bookcase = state.bookcase.filter(b => getBookId(b) !== bookId);
@@ -1330,20 +1567,27 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       renderBookcase();
       if (item) showToast(`Removed "${item.title}"`);
     }
+
     function renderBookcase() {
       const readingBooks = state.bookcase.filter(b => b.status !== 'finished');
       const finishedBooks = state.bookcase.filter(b => b.status === 'finished');
+
       document.getElementById('stat-reading-count').textContent = readingBooks.length;
       document.getElementById('stat-finished-count').textContent = finishedBooks.length;
       document.getElementById('shelf-reading-badge').textContent = `${readingBooks.length} volume${readingBooks.length === 1 ? '' : 's'}`;
       document.getElementById('shelf-finished-badge').textContent = `${finishedBooks.length} volume${finishedBooks.length === 1 ? '' : 's'} completed`;
+
+      
       const totalPagesRead = finishedBooks.reduce((sum, b) => sum + (Number(b.pages) || 0), 0);
       document.getElementById('preview-pages-read').textContent = totalPagesRead.toLocaleString();
       document.getElementById('preview-streak-days').textContent = finishedBooks.length;
+
       const latestTopic = (finishedBooks[0] || readingBooks[0])?.topic || state.topic;
       document.getElementById('preview-focus-topic').textContent = latestTopic;
+
       const readingGrid = document.getElementById('shelf-reading-grid');
       const finishedGrid = document.getElementById('shelf-finished-grid');
+
       if (readingBooks.length === 0) {
         readingGrid.innerHTML = `
           <div class="col-span-full deep-water-glass rounded-2xl p-8 text-center border border-dashed border-white/20">
@@ -1357,6 +1601,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       } else {
         readingGrid.innerHTML = readingBooks.map(book => renderShelfItemCard(book, false)).join('');
       }
+
       if (finishedBooks.length === 0) {
         finishedGrid.innerHTML = `
           <div class="col-span-full deep-water-glass rounded-2xl p-8 text-center border border-dashed border-white/15">
@@ -1368,14 +1613,17 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         finishedGrid.innerHTML = finishedBooks.map(book => renderShelfItemCard(book, true)).join('');
       }
     }
+
     function renderShelfItemCard(book, isFinished) {
       const cleanIsbn = String(book.isbn || '').replace(/[^0-9X]/gi, '');
       const bookId = getBookId(book);
       const coverUrl = book.coverId ? `https://covers.openlibrary.org/b/id/${Number(book.coverId)}-M.jpg?default=false` : cleanIsbn ? `https://covers.openlibrary.org/b/isbn/${cleanIsbn}-M.jpg?default=false` : '';
       const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(`${book.title} ${book.author} book`)}`;
       const [c1, c2] = book.palette || ["#c5e0e2", "#a8cfd3"];
+
       return `
         <div class="deep-water-glass rounded-2xl p-4 flex gap-4 items-start transition hover:border-sky-300/35 group shelf-item">
+          <!-- Mini Book Cover (Clickable to Google Search) -->
           <a
             href="${googleSearchUrl}"
             target="_blank"
@@ -1397,6 +1645,7 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
             />
           </a>
 
+          <!-- Details & Shelf Controls -->
           <div class="flex-1 min-w-0 flex flex-col justify-between shelf-details">
             <div>
               <div class="flex items-center justify-between gap-2">
@@ -1445,6 +1694,10 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         </div>
       `;
     }
+
+    
+    
+    
     let toastTimer = null;
     function showToast(msg) {
       const banner = document.getElementById('toast-banner');
@@ -1452,12 +1705,14 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
       text.textContent = msg;
       banner.classList.remove('opacity-0', 'translate-y-3');
       banner.classList.add('opacity-100', 'translate-y-0');
+
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         banner.classList.add('opacity-0', 'translate-y-3');
         banner.classList.remove('opacity-100', 'translate-y-0');
       }, 2600);
     }
+
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -1465,6 +1720,8 @@ const CURATED_PRESETS = Object.fromEntries(Object.entries({
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
+  
+
 window.DiveAccountBridge = {
   snapshot() { return {topic: state.topic, currentLevel: state.currentLevel, targetLevel: state.targetLevel, bookcase: state.bookcase}; },
   async restore(saved) {
