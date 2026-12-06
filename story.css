@@ -1,5 +1,4 @@
-/* Scroll-driven story styling was developed with ChatGPT. */
-/* Scroll-driven story overlay; the existing page stays underneath. */
+/* Scroll-driven story overlay */
 .dive-story[hidden] { display:none !important; }
 .dive-story { position:fixed; inset:0; z-index:1000; background:#020813; color:#f1f7f6; opacity:1; transition:opacity 1.2s ease; }
 .dive-story.is-leaving { opacity:0; pointer-events:none; }
@@ -23,7 +22,7 @@
 @media(max-width:600px) { .dive-story-copy { width:86vw; top:17%; } .dive-story-line { font-size:clamp(1.3rem,5.7vw,2.1rem); } .dive-story-line.final { font-size:clamp(2rem,8vw,3.4rem); } }
 @media(prefers-reduced-motion:reduce) { .dive-story,.dive-story-prompt,.dive-story-line { transition:none; } }
 
-/* A quiet hint under the logo, with reduced-motion support. */
+/* A subtle hint under the logo */
 .dive-logo-button { flex-direction:column; align-items:flex-start; gap:.15rem; }
 .dive-story-label { color:#f5fcfa; font:500 clamp(7px,.7vw,9px)/1.25 Inter,system-ui,sans-serif; letter-spacing:.015em; white-space:nowrap; text-shadow:0 1px 6px rgba(0,18,35,.8); animation:backstory-glimmer 4.6s ease-in-out infinite; }
 .dive-story-label::after { content:' ✧'; color:#c2f8f0; }
