@@ -1,5 +1,4 @@
--- Schema and policies were generated with ChatGPT; review and test them before use.
--- Run once in the Supabase SQL Editor. Each person can read and change only their own rows.
+-- Run once in the Supabase SQL Editor
 create table if not exists public.dive_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   topic text not null default 'Quantum Physics',
