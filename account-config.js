@@ -1,0 +1,3 @@
+// Fill these with your Supabase project's public values after running supabase-setup.sql.
+// Never put a Supabase secret or service-role key in a website.
+window.DIVE_SUPABASE = { url: '', publishableKey: '' };
