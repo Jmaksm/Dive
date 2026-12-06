@@ -1,49 +1,93 @@
-# Dive AI: design and implementation
+# Dive: Design and Implementation - the _how_ and _why_
 
 ## Overview
 
-Dive AI is a static browser application published on GitHub Pages. `index.html` supplies the page structure, and `style.css` defines the layout and visual theme. `script.js` owns the topic and level state, book retrieval, bookcase rendering, resource links, and scroll-driven ASCII canvases. `images/` holds the source imagery sampled by the visualizations and the logo.
+Dive turns a learner’s curiosity into a reading journey—one that begins at the water’s surface and grows deeper with every scroll. Published on GitHub Pages, this browser application helps users explore a subject one book at a time. No diving certification necessary to start the dive ;)!
 
-`story.js` and `story.css` implement the logo-triggered, scroll-driven backstory. `account.js` adds the account controls and streak display; `account-config.js` holds the public Supabase project configuration, and `aquarium.css` styles those controls. The older `aquarium.js` is still included as a separate visual experiment, but the current account display draws its animation in `account.js`. The `worker/src/index.js` Cloudflare Worker retrieves public YouTube profile pictures using a server-side secret. The browser can fall back to initials when it cannot get a picture.
+`index.html` defines the page structure, and `style.css` provides the layout and visual theme. `script.js` manages the topic and level state, retrieves books, renders the path and bookcase, finds supporting resources, and draws the animated ocean. The images sampled by the canvases, along with the logo, are stored in `images/`.
 
-`supabase-setup.sql` defines `dive_profiles`, containing each account's current topic, levels, and bookcase JSON, and `dive_learning_days`, containing one row per user and date. Supabase Auth handles email/password authentication. Row-level security policies tie each table's rows to `auth.uid()`; the publishable key is not a substitute for those policies.
+`story.js` and `story.css` implement the logo-triggered backstory. `account.js` manages account controls, saved progress, and the streak celebration; `account.css` styles the account interface, and `account-config.js` contains the public Supabase project configuration.
 
-## Key decisions and tradeoffs
+For data that needs to persist between visits, the browser communicates with Supabase. `supabase-setup.sql` defines two tables: `dive_profiles`, which stores each user’s current topic, levels, and bookcase as JSON, and `dive_learning_days`, which stores learning check-ins by user and date. Supabase Auth handles email and password authentication.
 
-### A path with a beginning and an end
+A separate Cloudflare Worker in `worker/src/index.js` retrieves public YouTube channel pictures. Its YouTube API key is stored as a Worker secret rather than included in the browser code. If a picture cannot be retrieved, the interface can display its initials instead to keep the style.
 
-The two sliders store `currentLevel` and `targetLevel`. Curated example books have stage indices; custom catalog results are distributed across the selected span. The frontier footer is gated by the selected target and the existence of visible books. This makes the range easy to explore, but a catalog does not prove that a book is appropriate for a given level. The labels are guidance rather than verified difficulty classifications.
+## Key design decisions
 
-### Catalog search and external services
+### A bounded path, rather than an endless list
 
-`fetchReadingPath()` uses curated lists for example topics. For other topics, with the Gemini key unset, it calls `fallbackToOpenLibrarySearch()`, which queries Open Library and Google Books. This avoids inventing bibliographic records as the default, but catalog matches can still be irrelevant or incomplete. The optional Gemini path is not configured by default. Channel recommendations combine curated records or public-record discovery with an optional Worker for images; the Worker uses a secret key so visitors do not receive it. External services can fail, be rate-limited, or return fewer than three results.
+The idea: _excite, support, show the possibilities, but don't overwhelm a student_ (may be CS50-inspired :).
+
+I chose two sliders—where the learner is now and where they want to be—because I wanted the journey to have both a starting point and a destination. In `script.js`, these values are stored as `currentLevel` and `targetLevel`.
+
+The curated examples assign books to specific stages. For other topics, catalog results are distributed across the selected range. This makes the path responsive to the learner’s choices, but it has a limitation, namely a catalog match does not establish a book’s difficulty. The stages organize results visually.
+
+I considered asking learners more detailed questions about their goals before generating a path. However, conversations with students at the CS50 Hackathon made me reconsider this initial approach. They rightfully pointed out that someone beginning a subject may not yet know which niche actually interests them. I kept the interaction simple, and prompted by students who reported frequent use of non-traditional resources, implemented YouTube API and top 3 other resources underneath to be mindful of different learning styles, while recognizing that more detailed input could improve recommendations, which is reflected by the line encouraging users to **try** to be specific in their search.
+
+### Catalog searches instead of relying on invented recommendations
+
+For the examplary topics, `fetchReadingPath()` uses curated book lists. For other searches, the current version calls `fallbackToOpenLibrarySearch()`, which queries Open Library and Google Books. It uses the first source that returns usable results and distinguishes a failed search from a confirmed empty result.
+
+I experimented with AI-generated recommendations, but found that generated bibliographic details could be unreliable. Searching catalogs gives the application existing records to display instead, improving reliability.
+
+While default custom searches use catalogs rather than AI recommendations, the skeleton of such path has been prepared for potential future functionality expansion or wider deployment. `makeBookReason()` creates short labels from available subtitles or subject metadata.
+
+Channel and resource recommendations follow a similar compromise. Some example subjects use selected resources, while other topics use public records and search results. The external services may be unavailable or return fewer than three useful results due to an unusually niche search.
 
 ### One active collection
 
-`fetchReadingPath()` clears the bookcase when a new topic is submitted. `syncPathBooksToBookcase()` adds the current path's titles, and the account module can save and restore the current collection. The design aims to keep attention on one path, at the cost of replacing rather than preserving a multi-topic library. Switching between tasks has documented time costs, but this project has not measured whether its one-path design improves learning outcomes.
+I chose to keep an active learning path per account rather than maintain a library of unrelated topics to support focused habit-building and build discipline. When a user submits a new topic, `fetchReadingPath()` clears the current bookcase, and `syncPathBooksToBookcase()` adds the new path’s books. The account module can save and restore that current collection. Streak is saved - it is not affected by a path adjustment.
 
-### A visual descent on a static site
+The goal is to make returning to one subject feel straightforward. The tradeoff is that changing topics replaces the previous collection, which may initially frustrate multitaskers, but the alternative was found to be able to impede the brain’s ability to absorb information efficiently (Hasan MK., _Digital multitasking and hyperactivity: unveiling the hidden costs to brain health_. Ann Med Surg (Lond). 2024). Therefore, it is a design choice based on the experience I wanted Dive to offer for the organized and intentional learning journey (or a swim one might say).
 
-Canvas code samples the image assets and renders the ocean and creatures as characters; scroll position controls changes in depth and the horizontal book roster. Separate story files keep the logo-triggered narrative from taking over the normal page. These choices make the theme part of navigation, but animation and image processing add complexity, and accessibility, performance, and reduced-motion behavior need continued testing.
+### A visual descent
 
-### Public frontend, private per-user data
+I wanted the interface to make learning feel like exploration (for a backstory, see the animation after clicking the logo). The canvas code samples source images and renders characters to create the ocean and its creatures. As the learner scrolls, the page darkens and the book roster moves horizontally, giving the path a sense of descent. The backstory is separated into `story.js` and `story.css` so it can be opened from the logo without becoming a required step for every visit.
 
-A static site is straightforward to deploy, while Supabase provides authentication and storage. In `account.js`, `queueSave()` serializes profile writes and `loadUser()` restores data. The streak stores a date per check-in, not a daily number of pages. Its count is based on local calendar dates, so changing time zones can affect the day shown. The publishable key is intentionally visible; the SQL policies, not the key's secrecy, provide row isolation. Authentication and cross-user isolation must be tested against the deployed project. Production email delivery also requires suitable SMTP configuration.
+A less elaborate vertical list would have been easier to implement and maintain, and was the initial design choice. Nevertheless, the current visual approach makes navigation more distinctive, but animation and image processing add complexity and required further testing for performance, accessibility, and reduced motion.
 
-## Challenge: the frontier appeared too early
+### A public frontend with private account data
 
-An earlier version displayed “You reached the frontier” even when the learner selected a less advanced target. The relevant condition in `updateFrontierVisibility()` now checks both the target level and whether visible books exist; it hides the footer while loading or when the target is below the frontier. This fixes the premature message, but it does not establish that a catalog result really represents the frontier. Another challenge was keeping the same topic from being overwritten by a late response: `requestVersion` is used to ignore stale search results.
+GitHub Pages makes the frontend ready to publish, while Supabase supplies authentication and persistent storage. In `account.js`, `queueSave()` handles profile writes, and `loadUser()` restores the signed-in user’s data.
+
+I chose to store a date for each learning check-in rather than the number of pages read. `calculateStreak()` uses those dates to count consecutive learning days, emphasizing the habit of returning rather than the amount read (quality over quantity :). These dates are set to use the learner’s local calendar, so no time zone selection has to be done manually.
+
+The Supabase publishable key is visible in the frontend by design. Privacy depends on the row-level security policies in `supabase-setup.sql`, which restrict access to rows associated with `auth.uid()`. The included account tests use a simulated backend.
+
+## Challenges - _the funny parts, but only after they're debugged_
+
+### 1. The frontier arrived a little too soon
+
+**Issue:** Dive announced “You reached the frontier” even when a learner had chosen a less advanced destination. Apparently, my ocean had a very shallow frontier.
+
+**What I did:** I updated `updateFrontierVisibility()` to check the learner’s target level and whether there are visible books before showing the message. The footer also stays hidden while results are loading.
+
+**Impact:** Learners now see the frontier message only when they have selected it as their destination and there are books to display. The message finally reflects their choice!
+
+A related challenge came from asynchronous search: 
+
+### 2. Old searches resurfaced
+
+**Issue:** When a learner searched for a new topic before the previous search finished, the older response could arrive late and overwrite the new path.
+
+**What I did:** I used `requestVersion` to give each search a version. Before displaying a response, the code checks whether it still belongs to the most recent search.
+
+**Impact:** The current path stays aligned with the learner’s latest topic—even if an older request takes the scenic route back to shore.
 
 ## Looking back
 
-The next improvements would be resource-rating algorithm evaluating difficulty of the resource with stronger relevance checks (or potentially follow-up question pop-ups to prompting a learner to further specify their goal - rejected in this version due to conversations at the CS50 Hackathon when students rightly emphasized that a beginner might struggle with choosing their niche from day 1) and error handling for catalog results. A future multi-topic archive would require revisiting the intentional reset behavior, but might enable website expansion.
+If I started again, I would separate search, rendering, account state, and animation into smaller modules earlier! Dividing responsibilities sooner would make individual features easier to understand and test. On the other hand, it taught me to sift through chunks of code so large that organizational skills had to be developed!
+
+With more time, I would also investigate more how to curate resource difficulty more reliably (previously considered length:level ratios, public book ratings, authors' recommendations). I might also explore optional follow-up questions for learners who want a more specific path, without making those questions a barrier for someone who is just beginning, or simply adding a responsive agent, which I decided to leave out from this version to emphasize the purpose of the platform being enjoyable personal exploration/ personal curriculum curation, not formal education.
+
+Other ideas would be testing account creation and data isolation against the real backend, improving error handling, and evaluating the animations on more devices and with reduced-motion settings. Finally, I would reconsider whether users should be able to save more than one path without losing the simplicity of a single active journey.
 
 ## AI disclosure
 
-Codex was used as a development collaborator for brainstorming and revising code, debugging, and drafting documentation. AI-generated material includes parts of the site and ASCII animation, support with the the backstory implementation, the account scaffolding and the channel-picture Worker.
+I used OpenAI's Codex as a tool for iterative brainstorming, revising code, debugging, and drafting, while Gemini was used just to reflect on design choices and evaluate prototypes. AI-assisted material includes portions of the interface and ASCII animation, the backstory implementation and the channel-picture Worker. I am responsible for understanding and explaining the submitted code and the decisions behind it.
 
-Examples of the collaboration:
+Specific examples of that collaborations include:
 
-1. Julia asked for a scroll-driven diving darkening and smoothing the transition into deeper water. Codex revised animation and layout code through design iterations, while the ocean imagery and scrolling behavior remained part of the interface.
-2. Julia requested a small sailing ASCII boat and fading text. Codex helped with the components implementation and adjusted the boat, pacing, and ending in response to Julia's design requirements.
-3. Codex produced simplified previews of different layouts and proposed shattered-screen transition with twinkles (while these were rejected, the process was a part of brainstorming and accelerated choosing a visual direction of the website).
+1. **The scrolling descent.** I asked for the page to become darker more smoothly than initial fading as the learner moved through the path. Codex suggested and revised animation. I continued to direct the visual changes, including the transition into deeper water.
+2. **The backstory.** I asked for an ASCII boat ideas and text that appeared as the user scrolled. Codex helped implement and revise those components, their pacing, and transition back to the main page.
+3. **Visual exploration.** Codex produced alternative previews and suggested effects including a shattered-screen transitions. While I rejected those effects for the project's direction, these previews helped me decide how I wanted the story to unveil to cheer up the user - my bad: the brave diver.
