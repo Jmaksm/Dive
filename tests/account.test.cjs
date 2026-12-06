@@ -24,7 +24,7 @@ const db = {
     async insert(value) { inserted.push(value); return {error:null}; }
   }; }
 };
-const win = {DIVE_SUPABASE:{url:'https://example.test',publishableKey:'test-public'}, supabase:{createClient:()=>db}, createDiveAquarium:()=>({start(){},stop(){}}), DiveAccountBridge:{snapshot:()=>({topic:'Biology',currentLevel:0,targetLevel:2,bookcase:[{title:'A book'}]}),restore:async value=>{restored=value;},reset:async()=>{}}};
+const win = {DIVE_SUPABASE:{url:'https://example.test',publishableKey:'test-public'}, supabase:{createClient:()=>db}, DiveAccountBridge:{snapshot:()=>({topic:'Biology',currentLevel:0,targetLevel:2,bookcase:[{title:'A book'}]}),restore:async value=>{restored=value;},reset:async()=>{}}};
 const context = {document:doc, window:win, console, setTimeout, clearTimeout, Date, location:{origin:'https://example.test',pathname:'/Dive/'}};
 vm.runInNewContext(fs.readFileSync('account.js','utf8'),context);
 (async () => {

@@ -73,7 +73,7 @@ The optional `worker/` proxy receives up to three already-discovered channel IDs
 
 - `index.html`, `style.css`, `script.js`: page, design, book paths, visualizations, and resource search.
 - `story.css`, `story.js`: scroll-driven backstory and ASCII sea.
-- `account.js`, `account-config.js`, `aquarium.css`: account controls, check-ins, and streak display. `aquarium.js` contains an earlier fish animation, while the current account display uses the animation in `account.js`.
+- `account.js`, `account-config.js`, `account.css`: account controls, check-ins, and streak display.
 - `images/`: the local source images and logo used by the canvases and page.
 - `supabase-setup.sql`: database schema and per-user security policies.
 - `worker/`: channel-picture proxy and deployment settings.
