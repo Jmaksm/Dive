@@ -13,7 +13,7 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: #050d1c;
+      background-color: #000000;
     }
 
     body {
@@ -22,7 +22,7 @@
       overflow-x: hidden;
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--ink-primary);
-      background-color: #8cb253;
+      background-color: #000000;
       -webkit-font-smoothing: antialiased;
     }
 
