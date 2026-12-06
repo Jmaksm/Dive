@@ -36,16 +36,14 @@ An earlier version displayed “You reached the frontier” even when the learne
 
 ## Looking back
 
-The next improvements would be clearer, independently verified difficulty information; stronger relevance checks and error handling for catalog results; real end-to-end tests for sign-up, confirmation, persistence, and row isolation; and a proper production email provider. I would also separate more of `script.js` into smaller modules and test the scrolling interaction across browsers and screen sizes. A future multi-topic archive would require revisiting the intentional reset behavior.
+The next improvements would be resource-rating algorithm evaluating difficulty of the resource with stronger relevance checks (or potentially follow-up question pop-ups to prompting a learner to further specify their goal - rejected in this version due to conversations at the CS50 Hackathon when students rightly emphasized that a beginner might struggle with choosing their niche from day 1) and error handling for catalog results. A future multi-topic archive would require revisiting the intentional reset behavior, but might enable website expansion.
 
 ## AI disclosure
 
-Julia developed the project idea, visual direction, learning-path goals, and requested iterations. ChatGPT was used extensively as a development collaborator for brainstorming, generating and revising code, debugging, and drafting documentation. Substantial AI-generated material includes parts of the site and ASCII animation, the backstory implementation, the account and streak scaffolding, the Supabase setup, and the channel-picture Worker. The author should review the code and this disclosure, and be prepared to explain each submitted part in the final check-in.
+Codex was used as a development collaborator for brainstorming and revising code, debugging, and drafting documentation. AI-generated material includes parts of the site and ASCII animation, support with the the backstory implementation, the account scaffolding and the channel-picture Worker.
 
 Examples of the collaboration:
 
-1. Julia asked for a scroll-driven diving experience, ASCII sea creatures, and a smoother transition into deeper water. ChatGPT produced and revised animation and layout code through multiple design iterations; the ocean imagery and scrolling behavior remained part of the interface.
-2. Julia requested a logo-triggered story with a small sailing ASCII boat and fading text. ChatGPT generated the separate story implementation and adjusted the boat, pacing, and ending in response to feedback. A proposed shattered-screen transition and added twinkles were rejected or reverted.
-3. Julia requested email/password accounts and a daily learning streak. ChatGPT proposed and generated a Supabase-based implementation and SQL policies; Julia created the project and ran the setup. The implementation has simulated tests, but real account and security tests still need to be completed.
-
-Julia also described experimenting with Claude-generated recommendations and noticing invented bibliographic details. This informed the decision to rely on catalog records for default custom searches; catalog results themselves are not automatically verified for relevance or difficulty.
+1. Julia asked for a scroll-driven diving darkening and smoothing the transition into deeper water. Codex revised animation and layout code through design iterations, while the ocean imagery and scrolling behavior remained part of the interface.
+2. Julia requested a small sailing ASCII boat and fading text. Codex helped with the components implementation and adjusted the boat, pacing, and ending in response to Julia's design requirements.
+3. Codex produced simplified previews of different layouts and proposed shattered-screen transition with twinkles (w while they were rejected, it informed brainstorming and accelerated choosing a visual direction of the website).
