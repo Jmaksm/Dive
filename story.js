@@ -1,4 +1,3 @@
-// The scroll-driven story was developed with ChatGPT and revised through user feedback.
 (() => {
   const shell = document.getElementById('dive-story');
   const scroller = shell.querySelector('.dive-story-scroller');
@@ -42,12 +41,13 @@
     const max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
     progress = Math.max(0,Math.min(1,scroller.scrollTop / max));
     progressBar.style.transform = `scaleX(${progress})`;
+    
     // The scene stays fixed; scroll controls the timing rather than moving
-    // the story through the viewport. Short groups of words appear together.
     const storyPosition = progress * lines.length;
     lines.forEach((line,i) => {
       const local = storyPosition - i;
       const enter = i === 0 ? 1 : smooth(.03,.2,local);
+      
       // Passages stay in place and hand off through a gentle crossfade.
       const leaving = i === lines.length - 1 ? 0 : smooth(.80,1.18,local);
       line.style.opacity = String(enter * (1 - leaving));
@@ -72,7 +72,8 @@
     const time = reduced ? 0 : now / 1000;
     const seaLevel = height*.73;
     ctx.fillStyle='#0d0e12';ctx.fillRect(0,0,width,height);
-    // One continuous row of ASCII forms a gently moving waterline.
+    
+    // One continuous row of ASCII forms a gently moving waterline
     ctx.font='10px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.textAlign='center';ctx.textBaseline='middle';
     const seaChars=['~','-','~',':','.', '~','='];
