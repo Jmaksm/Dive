@@ -1,0 +1,46 @@
+/* A calm, self-contained aquarium for the account dialog. */
+.dive-aquarium {
+  width: min(100%, 32rem);
+  margin: 1.5rem auto 1rem;
+  border: 1px solid rgba(157, 226, 239, .48);
+  border-radius: .55rem .55rem 1.8rem 1.8rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, #153c54 0%, #0a5270 38%, #073044 100%);
+  box-shadow: inset 0 0 45px rgba(0, 12, 29, .4), 0 16px 48px rgba(0, 0, 0, .18);
+}
+.dive-aquarium pre {
+  margin: 0;
+  padding: 1.4rem .6rem;
+  color: #a6e3f3;
+  text-align: center;
+  font: 500 clamp(6px, 1.45vw, 10px)/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .025em;
+  white-space: pre;
+  text-shadow: 0 0 8px rgba(161, 234, 255, .4);
+}
+.aquarium-fish { color: #ff945b; text-shadow: 0 0 9px rgba(255, 113, 62, .5); }
+.dive-account-controls { display:flex; align-items:center; gap:.45rem; }
+.dive-account-control { border:1px solid rgba(215,244,246,.32); border-radius:999px; background:rgba(4,24,38,.76); color:#edf9fa; padding:.5rem .75rem; font:500 12px/1.2 Inter,system-ui,sans-serif; cursor:pointer; white-space:nowrap; }
+.dive-account-control:hover { background:rgba(14,63,79,.92); }
+.dive-account-control:disabled { opacity:.56; cursor:default; }
+.dive-aquarium-button { display:flex; align-items:center; gap:.4rem; }
+.dive-aquarium-mini { color:#93dff1; font:700 14px/1 ui-monospace,monospace; }
+.dive-account-dialog { width:min(92vw, 32rem); max-height:90vh; overflow:auto; border:1px solid rgba(168,226,234,.25); border-radius:24px; padding:2rem; background:#071b2b; color:#edfafa; box-shadow:0 25px 90px #0009; font-family:Inter,system-ui,sans-serif; }
+.dive-account-dialog::backdrop { background:rgba(1,9,17,.78); backdrop-filter:blur(5px); }
+.dive-account-dialog h2 { font-size:1.45rem; margin:0 0 .75rem; font-weight:500; }
+.dive-account-dialog p { color:#a7c3ce; line-height:1.55; font-size:.875rem; }
+.dive-account-dialog label { display:block; margin:1rem 0 .35rem; font-size:.8rem; color:#bdd5dd; }
+.dive-account-dialog input { display:block; width:100%; box-sizing:border-box; background:#0e3042; border:1px solid #436474; color:white; border-radius:10px; padding:.8rem; font:inherit; }
+.dive-account-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.15rem; }
+.dive-account-actions button { padding:.75rem 1rem; background:#81e2db; color:#062932; border:0; border-radius:99px; font:600 .85rem Inter,system-ui,sans-serif; cursor:pointer; }
+.dive-account-actions button.secondary { background:#163e51; color:#e3f8fa; }
+.dive-account-close { float:right; border:0; background:none; color:#bad4dc; font-size:1.5rem; cursor:pointer; }
+.dive-account-message { min-height:1.3em; margin:.8rem 0 0; color:#f3c7b6 !important; }
+.dive-streak-content { text-align:center; }
+.dive-streak-number { margin:.4rem 0 .1rem; font-size:1.5rem; font-weight:500; }
+.dive-streak-dates { margin:.3rem 0; font-size:.8rem !important; }
+@media(max-width:640px) { .dive-account-controls { gap:.25rem; } .dive-account-control { padding:.45rem .5rem; font-size:10px; } #dive-checkin { position:fixed; bottom:1rem; right:1rem; z-index:31; padding:.65rem .8rem; } }
+@media(max-width:600px) {
+  #top-navbar { flex-wrap:wrap; gap:.5rem; }
+  #top-navbar nav { width:100%; justify-content:flex-end; gap:.25rem; }
+}
