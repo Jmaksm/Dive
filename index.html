@@ -35,6 +35,7 @@
   </script>
 
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="story.css" />
 </head>
 
 <body>
@@ -51,8 +52,9 @@
 
   <!-- Top Navigation Bar -->
   <header class="fixed top-0 left-0 right-0 z-30 px-5 sm:px-10 py-4 flex items-center justify-between transition-all duration-300" id="top-navbar">
-    <button onclick="switchView('descent')" aria-label="Dive AI: return to your learning path" class="dive-logo-button group text-left focus:outline-none">
+    <button onclick="openDiveStory()" aria-label="Dive AI: open the diver story" class="dive-logo-button group text-left focus:outline-none">
       <img class="dive-brand-logo" alt="DIVE" src="images/dive-logo.svg" />
+      <span class="dive-story-label">Click to learn the back story</span>
     </button>
 
     <nav class="flex items-center gap-2 sm:gap-3">
@@ -422,6 +424,34 @@
     </div>
   </div>
 
+  <!-- Scrollable story, opened by the Dive logo. -->
+  <section id="dive-story" class="dive-story" role="dialog" aria-modal="true" aria-label="The diver's story" hidden>
+    <div class="dive-story-scroller" tabindex="0" aria-label="Scroll to read the diver's story">
+      <div class="dive-story-track">
+        <div class="dive-story-stage">
+          <canvas class="dive-story-canvas" aria-hidden="true"></canvas>
+          <span class="dive-story-kicker">Dive · a little story</span>
+          <button type="button" class="dive-story-close">Skip story <span aria-hidden="true">×</span></button>
+          <div class="dive-story-copy" aria-live="off">
+            <p class="dive-story-line"><span class="story-word">Once</span> <span class="story-word">upon</span> <span class="story-word">a</span> <span class="story-word">time,</span> <span class="story-word">there</span> <span class="story-word">was</span> <span class="story-word">a</span> <span class="story-word">diver.</span></p>
+            <p class="dive-story-line"><span class="story-word">They</span> <span class="story-word">knew</span> <span class="story-word">little</span> <span class="story-word">about</span> <span class="story-word">the</span> <span class="story-word">world</span> <span class="story-word">ahead.</span></p>
+            <p class="dive-story-line"><span class="story-word">But</span> <span class="story-word">they</span> <span class="story-word">had</span> <span class="story-word">an</span> <span class="story-word">extraordinary</span> <span class="story-word">weapon:</span></p>
+            <p class="dive-story-line"><em><span class="story-word">their</span> <span class="story-word">curiosity.</span></em></p>
+            <p class="dive-story-line"><span class="story-word">Ahead</span> <span class="story-word">lay</span> <span class="story-word">a</span> <span class="story-word">deep,</span> <span class="story-word">dark</span> <span class="story-word">sea</span> <span class="story-word">of</span> <span class="story-word">knowledge.</span></p>
+            <p class="dive-story-line"><span class="story-word">Tangled</span> <span class="story-word">ideas</span> <span class="story-word">and</span> <span class="story-word">the</span> <span class="story-word">fear</span> <span class="story-word">of</span> <span class="story-word">getting</span> <span class="story-word">it</span> <span class="story-word">wrong</span></p>
+            <p class="dive-story-line"><span class="story-word">guarded</span> <span class="story-word">the</span> <span class="story-word">way</span> <span class="story-word">to</span> <span class="story-word">discovery.</span></p>
+            <p class="dive-story-line"><span class="story-word">The</span> <span class="story-word">diver</span> <span class="story-word">took</span> <span class="story-word">a</span> <span class="story-word">breath,</span></p>
+            <p class="dive-story-line"><span class="story-word">and</span> <span class="story-word">decided</span> <span class="story-word">to</span> <em><span class="story-word">just</span> <span class="story-word">dive.</span></em></p>
+            <p class="dive-story-line final"><span class="story-word">And</span> <span class="story-word">that</span> <span class="story-word">diver</span> <span class="story-word">is</span> <em><span class="story-word">you.</span></em></p>
+          </div>
+          <span class="dive-story-prompt">Scroll to turn the page &nbsp; ↓</span>
+          <div class="dive-story-progress" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
     <script src="script.js"></script>
+    <script src="story.js"></script>
 </body>
 </html>
