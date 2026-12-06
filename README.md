@@ -4,16 +4,16 @@
 **Video:** [Add the public or unlisted YouTube URL before submitting]  
 **Live site:** https://jmaksm.github.io/Dive/
 
-Dive AI is a website for learners who want a place to begin exploring a subject. Choose a topic and a starting and desired level to view a staged reading path. The path includes book covers, brief descriptions, a bookcase, channels, and other resources. The page grows darker as the user scrolls, making the progression feel like a dive. Clicking the logo opens a short ASCII story about curiosity.
+Dive AI is a website for learners who want a place to begin exploring a subject. Choose a topic and a starting and desired level to view a staged reading path. The path includes books with brief descriptions, a bookcase, YouTube channels, and other resources. The page grows darker as the user scrolls, making the progression feel like a dive. Clicking the logo opens a short ASCII story about curiosity to inspire a student.
 
-Example subjects have curated suggestions. For other subjects the application searches external book catalogs, so suggestions and cover availability vary. The displayed stages are a presentation of search results, not a verified assessment of a book's difficulty or an optimized reading curriculum. The application includes an optional Gemini code path, but no Gemini key is configured in this version; do not describe the default custom searches as AI-generated recommendations.
+Example subjects have curated suggestions. For other subjects the application searches external book catalogs, so suggestions and cover availability vary. The displayed stages are a presentation of search results.
 
 ## Requirements
 
 - A modern browser with JavaScript enabled and an internet connection. The site loads Tailwind CSS, fonts, the Supabase JavaScript client, covers, and catalog data over the network.
-- Python 3 to run the local static server below. The project can run in `cs50.dev`; open the forwarded port when prompted.
-- For accounts: a Supabase project configured with the schema and policies in `supabase-setup.sql`. A project URL and **publishable** key are configured in `account-config.js`. These identify the project publicly; they are not a service-role or secret key.
-- For channel pictures: the configured Cloudflare Worker and YouTube Data API key, held as a Worker secret. Node.js and Wrangler are required only when deploying your own Worker.
+- Python 3 to run the local static server below. The project can run in `cs50.dev` in which case open the forwarded port when prompted.
+- For accounts: a Supabase project configured with the schema and policies in `supabase-setup.sql`. A project URL and **publishable** key are configured in `account-config.js`. These identify the project publicly.
+- For channel pictures: the configured Cloudflare Worker and YouTube Data API key, held as a Worker secret. 
 
 ## Run the site
 
@@ -34,10 +34,9 @@ The homepage should show a topic field and level sliders. If internet-dependent 
 1. Click the Dive logo and scroll through the backstory; use **Skip story** to leave it.
 2. Enter a topic or choose **Quantum Physics**, set the two levels, and submit. Scroll into the path to browse books and supporting resources.
 3. Open **My bookcase** to inspect the current collection and mark a book as finished. Starting another topic clears the previous collection.
-4. Open **Log in** to create an email/password account or sign in. If confirmation is enabled, follow the email link first. The account stores the current topic, levels, and bookcase. Select **I learned today** to record one check-in per local calendar day; open the days indicator to see the streak. No daily page count is stored.
+4. Open **Log in** to create an email/password account or sign in. If confirmation is enabled, follow the email link first. The account stores the current topic, levels, and bookcase. Select **I learned today** to record one check-in per local calendar day; open the days indicator to see the streak. Daily page count is not stored, unlike the streak to encourage showing up, even if briefly, to build a habit!
 
-**Email limitation:** Account creation and confirmation depend on the configured Supabase project's email service and settings. Supabase's default email service is for testing and only sends to project team addresses; it is rate limited. A custom SMTP service is needed to send confirmation emails to ordinary visitors. Do not assume registration works for all visitors without testing this configuration.
-
+To use Dive, open the live website. To run a local copy, including in cs50.dev, follow the steps below:
 ## Configure your own account backend
 
 1. Create a Supabase project and open its **SQL Editor**. Paste and run `supabase-setup.sql` once. It creates `dive_profiles` and `dive_learning_days` and enables policies restricting access to the signed-in user's rows.
@@ -45,7 +44,7 @@ The homepage should show a topic field and level sliders. If internet-dependent 
 3. Set `url` and `publishableKey` in `account-config.js` to the new project's URL and publishable key (or legacy anon key). Never put a Supabase secret or service-role key in the repository or browser code.
 4. Configure email confirmation and, for general public sign-ups, a custom SMTP provider. Sign up, follow the confirmation email, sign in again, and verify your collection and check-in. Test with two accounts to confirm isolation.
 
-If using the preconfigured project, these steps are only needed when its settings change. Email confirmation, account persistence, and cross-user isolation should be verified on the live deployment; the included automated test uses a simulated backend.
+Account confirmation depends on the Supabase project’s email configuration. Its email service is intended for testing and experimentation with databases.
 
 ## Configure your own channel-picture service
 
@@ -73,12 +72,11 @@ The optional `worker/` proxy receives up to three already-discovered channel IDs
 
 - `index.html`, `style.css`, `script.js`: page, design, book paths, visualizations, and resource search.
 - `story.css`, `story.js`: scroll-driven backstory and ASCII sea.
-- `account.js`, `account-config.js`, `aquarium.css`: account controls, check-ins, and streak display. `aquarium.js` contains an earlier fish animation, while the current account display uses the animation in `account.js`.
+- `account.js`, `account-config.js`, `account.css`: account controls, account configuration, check-ins, and the animated streak celebration.
 - `images/`: the local source images and logo used by the canvases and page.
 - `supabase-setup.sql`: database schema and per-user security policies.
 - `worker/`: channel-picture proxy and deployment settings.
 - `tests/account.test.cjs`: simulated account and streak tests.
-- `archive/`: a separate visual prototype, not the live app.
 - `DESIGN.md`: implementation decisions, limitations, and AI disclosure.
 
 To run the simulated account test from the project root:
