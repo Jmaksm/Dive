@@ -100,7 +100,7 @@
     // =========================================================================
     // INITIALIZATION & LOCAL STORAGE
     // =========================================================================
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       loadBookcaseFromStorage();
       renderLevelSelectors();
       updateSwimSpanUI();
@@ -113,7 +113,8 @@
       updateScrollAtmosphere();
       window.addEventListener('scroll', updateScrollAtmosphere, { passive: true });
 
-      fetchReadingPath(state.topic);
+      await fetchReadingPath(state.topic);
+      if (window.DiveAccount) window.DiveAccount.start();
     });
 
     function loadBookcaseFromStorage() {
@@ -127,6 +128,7 @@
         localStorage.setItem('dive_ai_bookcase_v1', JSON.stringify(state.bookcase));
       } catch (e) {}
       updateBookcaseBadge();
+      if (window.DiveAccount) window.DiveAccount.onLocalChange();
     }
 
     function updateBookcaseBadge() {
@@ -2309,3 +2311,19 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
         .replace(/"/g, '&quot;');
     }
   
+
+window.DiveAccountBridge = {
+  snapshot() { return {topic: state.topic, currentLevel: state.currentLevel, targetLevel: state.targetLevel, bookcase: state.bookcase}; },
+  async restore(saved) {
+    if (!saved || !saved.topic) return;
+    state.currentLevel = Math.max(0, Math.min(3, Number(saved.currentLevel) || 0));
+    state.targetLevel = Math.max(state.currentLevel, Math.min(3, Number(saved.targetLevel) || 0));
+    renderLevelSelectors(); updateSwimSpanUI();
+    document.getElementById('topic-input').value = saved.topic;
+    await fetchReadingPath(saved.topic);
+    state.bookcase = Array.isArray(saved.bookcase) ? saved.bookcase : [];
+    updateBookcaseBadge();
+    if (state.view === 'bookcase') renderBookcase();
+  },
+  async reset() { state.currentLevel = 0; state.targetLevel = 2; renderLevelSelectors(); updateSwimSpanUI(); document.getElementById('topic-input').value = 'Quantum Physics'; await fetchReadingPath('Quantum Physics'); }
+};
