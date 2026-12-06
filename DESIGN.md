@@ -1,4 +1,4 @@
-# Dive: Design and Implementation - the _how_ and _why_
+# Dive: Design and Implementation - the _how_ and the _why_
 
 ## Overview
 
