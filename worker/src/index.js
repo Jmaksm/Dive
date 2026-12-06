@@ -1,3 +1,4 @@
+// This channel-image proxy was developed with ChatGPT.
 const CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
 
 function json(body, status, origin = '') {
@@ -82,3 +83,4 @@ export default {
     });
   }
 };
+

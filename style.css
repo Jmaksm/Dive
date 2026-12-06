@@ -1,3 +1,4 @@
+    /* Visual styling was developed iteratively with ChatGPT. */
     :root {
       --scroll-progress: 0;
       --surface-blend: 1;
@@ -245,3 +246,4 @@
     .shelf-actions { margin-top:auto; min-width:0; }
     .shelf-actions button { max-width:100%; text-align:left; }
     @media(max-width:700px) { .channel-row { grid-template-columns:1fr; gap:.65rem; } .resource-row { grid-template-columns:1fr; gap:.65rem; } .resource-link { min-height:0; } }
+

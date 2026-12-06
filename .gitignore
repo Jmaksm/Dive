@@ -1,0 +1,8 @@
+# Wrangler local state and build dependencies are generated locally.
+worker/.wrangler/
+node_modules/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc

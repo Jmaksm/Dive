@@ -1,3 +1,4 @@
+/* Account dialog styling was developed with ChatGPT. */
 /* A calm, self-contained aquarium for the account dialog. */
 .dive-aquarium {
   width: min(100%, 32rem);
@@ -44,3 +45,4 @@
   #top-navbar { flex-wrap:wrap; gap:.5rem; }
   #top-navbar nav { width:100%; justify-content:flex-end; gap:.25rem; }
 }
+

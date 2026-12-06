@@ -1,3 +1,4 @@
+-- Schema and policies were generated with ChatGPT; review and test them before use.
 -- Run once in the Supabase SQL Editor. Each person can read and change only their own rows.
 create table if not exists public.dive_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -19,3 +20,4 @@ create policy "Users create their own dive profile" on public.dive_profiles for 
 create policy "Users update their own dive profile" on public.dive_profiles for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy "Users read their own learning days" on public.dive_learning_days for select to authenticated using ((select auth.uid()) = user_id);
 create policy "Users add their own learning days" on public.dive_learning_days for insert to authenticated with check ((select auth.uid()) = user_id);
+

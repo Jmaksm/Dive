@@ -1,3 +1,4 @@
+// The scroll-driven story was developed with ChatGPT and revised through user feedback.
 (() => {
   const shell = document.getElementById('dive-story');
   const scroller = shell.querySelector('.dive-story-scroller');
@@ -118,3 +119,4 @@
   window.addEventListener('resize',()=>{if(isOpen)resize()});
   window.addEventListener('keydown',event=>{if(isOpen && event.key==='Escape')closeStory()});
 })();
+
