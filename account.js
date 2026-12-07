@@ -249,6 +249,7 @@
     $('dive-account-logged-in').hidden = !user;
     $('dive-account-email').textContent = user?.email || '';
     $('dive-checkin').hidden = !user;
+    $('dive-checkin').disabled = days.includes(today);
      $('dive-checkin').textContent = days.includes(today) ? 'Learned today ✓' : 'I learned today';
   }
 
