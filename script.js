@@ -1124,9 +1124,6 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
         }
       }
     }
-
-    
-    
     
     function renderLoadingSkeletons() {
       const container = document.getElementById('stages-list');
