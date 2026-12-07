@@ -17,6 +17,8 @@ Example subjects have curated suggestions. For other subjects the application se
 
 ## Run the site
 
+To use Dive, open the live website. To run a local copy, including in cs50.dev, follow the steps below:
+
 From a terminal, obtain the repository and start the static server:
 
 ```bash
@@ -36,7 +38,6 @@ The homepage should show a topic field and level sliders. If internet-dependent 
 3. Open **My bookcase** to inspect the current collection and mark a book as finished. Starting another topic clears the previous collection.
 4. Open **Log in** to create an email/password account or sign in. If confirmation is enabled, follow the email link first. The account stores the current topic, levels, and bookcase. Select **I learned today** to record one check-in per local calendar day; open the days indicator to see the streak. Daily page count is not stored, unlike the streak to encourage showing up, even if briefly, to build a habit!
 
-To use Dive, open the live website. To run a local copy, including in cs50.dev, follow the steps below:
 ## Configure your own account backend
 
 1. Create a Supabase project and open its **SQL Editor**. Paste and run `supabase-setup.sql` once. It creates `dive_profiles` and `dive_learning_days` and enables policies restricting access to the signed-in user's rows.

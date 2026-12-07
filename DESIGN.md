@@ -30,7 +30,7 @@ For the examplary topics, `fetchReadingPath()` uses curated book lists. For othe
 
 I experimented with AI-generated recommendations, but found that generated bibliographic details could be unreliable. Searching catalogs gives the application existing records to display instead, improving reliability.
 
-While default custom searches use catalogs rather than AI recommendations, the skeleton of such path has been prepared for potential future functionality expansion or wider deployment. `makeBookReason()` creates short labels from available subtitles or subject metadata.
+Custom searches use catalogs rather than AI recommendations. `makeBookReason()` creates short labels from available subtitles or subject metadata.
 
 Channel and resource recommendations follow a similar compromise. Some example subjects use selected resources, while other topics use public records and search results. The external services may be unavailable or return fewer than three useful results due to an unusually niche search.
 

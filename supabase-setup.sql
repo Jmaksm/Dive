@@ -20,7 +20,7 @@ create table if not exists public.dive_learning_days (
 alter table public.dive_profiles enable row level security;
 alter table public.dive_learning_days enable row level security;
 
--- Dive profile policies (no delete, append-only policy)
+-- Allow users to access only their own profile and learning days
 create policy "Users read their own dive profile" on public.dive_profiles for select to authenticated using ((select auth.uid()) = user_id);
 create policy "Users create their own dive profile" on public.dive_profiles for insert to authenticated with check ((select auth.uid()) = user_id);
 create policy "Users update their own dive profile" on public.dive_profiles for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
