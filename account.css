@@ -8,6 +8,7 @@
   background: linear-gradient(180deg, #153c54 0%, #0a5270 38%, #073044 100%);
   box-shadow: inset 0 0 45px rgba(0, 12, 29, .4), 0 16px 48px rgba(0, 0, 0, .18);
 }
+/* Preserve spacing in the ASCII animation */
 .dive-aquarium pre {
   margin: 0;
   padding: 1.4rem .6rem;
@@ -18,13 +19,15 @@
   white-space: pre;
   text-shadow: 0 0 8px rgba(161, 234, 255, .4);
 }
-.aquarium-fish { color: #ff945b; text-shadow: 0 0 9px rgba(255, 113, 62, .5); }
+/* Navigation controls for the account, streak, and daily check-in */
 .dive-account-controls { display:flex; align-items:center; gap:.45rem; }
 .dive-account-control { border:1px solid rgba(215,244,246,.32); border-radius:999px; background:rgba(4,24,38,.76); color:#edf9fa; padding:.5rem .75rem; font:500 12px/1.2 Inter,system-ui,sans-serif; cursor:pointer; white-space:nowrap; }
 .dive-account-control:hover { background:rgba(14,63,79,.92); }
 .dive-account-control:disabled { opacity:.56; cursor:default; }
 .dive-aquarium-button { display:flex; align-items:center; gap:.4rem; }
 .dive-aquarium-mini { color:#93dff1; font:700 14px/1 ui-monospace,monospace; }
+
+/* Shared dialog, form, and button styles */
 .dive-account-dialog { width:min(92vw, 32rem); max-height:90vh; overflow:auto; border:1px solid rgba(168,226,234,.25); border-radius:24px; padding:2rem; background:#071b2b; color:#edfafa; box-shadow:0 25px 90px #0009; font-family:Inter,system-ui,sans-serif; }
 .dive-account-dialog::backdrop { background:rgba(1,9,17,.78); backdrop-filter:blur(5px); }
 .dive-account-dialog h2 { font-size:1.45rem; margin:0 0 .75rem; font-weight:500; }
@@ -36,9 +39,13 @@
 .dive-account-actions button.secondary { background:#163e51; color:#e3f8fa; }
 .dive-account-close { float:right; border:0; background:none; color:#bad4dc; font-size:1.5rem; cursor:pointer; }
 .dive-account-message { min-height:1.3em; margin:.8rem 0 0; color:#f3c7b6 !important; }
+
+/* Streak count and date range */
 .dive-streak-content { text-align:center; }
 .dive-streak-number { margin:.4rem 0 .1rem; font-size:1.5rem; font-weight:500; }
 .dive-streak-dates { margin:.3rem 0; font-size:.8rem !important; }
+
+/* Make the controls and navigation fit smaller screens */
 @media(max-width:640px) { .dive-account-controls { gap:.25rem; } .dive-account-control { padding:.45rem .5rem; font-size:10px; } #dive-checkin { position:fixed; bottom:1rem; right:1rem; z-index:31; padding:.65rem .8rem; } }
 @media(max-width:600px) {
   #top-navbar { flex-wrap:wrap; gap:.5rem; }
