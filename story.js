@@ -14,6 +14,7 @@
   // Pre-cache word elements per story passage for staggered fade-ins
   const words = lines.map(line => [...line.querySelectorAll('.story-word')]);
 
+  // The following figure was animated with the help of Codex and modified to display a short inspiring story */
   // ASCII Art & Animation Constants
   const boat = [
     "                      |<3                    ",
