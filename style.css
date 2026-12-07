@@ -26,7 +26,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Tactile Cold-Press Gouache & Colored-Pencil Paper Grain */
+    /* Tactile gouache & colored-Pencil paper grain */
     .gouache-paper-tooth {
       position: fixed;
       inset: 0;
@@ -47,7 +47,7 @@
       pointer-events: none;
     }
 
-    /* Adaptive Frosted-Water / Parchment Glass Panels */
+    /* Adaptive styled panels */
     .adaptive-glass {
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
@@ -65,7 +65,7 @@
       box-shadow: 0 14px 40px rgba(2, 10, 24, 0.35);
     }
 
-    /* Tactile Cloth-Bound Book Volume */
+    /* Tactile cloth-bound book volume */
     .book-volume {
       position: relative;
       border-radius: 3px 10px 10px 3px;
@@ -100,7 +100,7 @@
         0 0 24px rgba(165, 197, 245, 0.24);
     }
 
-    /* Custom Subtle Scrollbar */
+    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 7px;
     }
@@ -115,7 +115,7 @@
       background: rgba(145, 206, 219, 0.55);
     }
 
-    /* A quiet editorial layer over the illustrated ocean. */
+    /* A quiet editorial layer over the illustrated ocean */
     [hidden] { display: none !important; }
     ::selection { background: #b3ccd9; color: #142b2e; }
     #top-navbar { padding-top: 1.15rem; padding-bottom: 1.15rem; }
@@ -158,7 +158,7 @@
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
 
-    /* ASCII ocean edition: light type floats above a luminous, dark sea. */
+    /* ASCII ocean with light type floats above a luminous, dark sea */
     #painterly-ocean-canvas { opacity: 0; }
     #ascii-ocean-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; background: #030916; }
     #ascii-bookcase-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -182,7 +182,7 @@
     #nav-btn-bookcase.bg-white { color: #0f172a !important; }
     .adaptive-glass:hover { background: rgba(25, 73, 88, .83); }
 
-    /* Sideways dive: a sticky viewport converts the scroll into a book journey. */
+    /* Sideways dive: a sticky viewport converts the scroll into a book journey */
     #descent-stages-container { width: 100%; max-width: none; padding: 0; position: relative; }
     #descent-stages-container > * + * { margin-top: 0; }
     #roster-stage-pin { position: sticky; top: 82px; height: calc(100vh - 82px); display: flex; flex-direction: column; align-items: center; padding: 12px 0 14px; box-sizing: border-box; }
@@ -217,7 +217,7 @@
       #stages-list .book-card .pt-1 { font-size: 9px; }
     }
 
-    /* A little more room to explore, just beyond the reading path. */
+    /* Supplementary resources section (channels, external links, and saved shelf) */
     #resources-section { position:relative; z-index:1; padding:clamp(5rem,12vh,8rem) 1.25rem 7rem; color:#f1f9f8; }
     .resources-inner { max-width:1000px; margin:0 auto; }
     .resources-heading { text-align:center; max-width:650px; margin:0 auto 3rem; }
