@@ -1,13 +1,15 @@
   const apiKey = ""; 
 
-    const LEVELS = [
+// Define the learning levels available on the sliders 
+const LEVELS = [
       'Hardly heard of it',
       'Curious beginner',
       'Intermediate',
       'The frontier'
     ];
 
-    const DEPTH_STAGE_METADATA = [
+// Define the labels, descriptions, and colors for each depth stage    
+const DEPTH_STAGE_METADATA = [
       {
         stageNumber: "Stage 01",
         zone: "The shallows",
@@ -38,6 +40,7 @@
       }
     ];
 
+	  // Store selected books for the example topics
     const CURATED_PRESETS = {
       "quantum physics": [
         { stageIndex: 0, title: "Seven Brief Lessons on Physics", author: "Carlo Rovelli", isbn: "9780399184413", pages: 96, reason: "Intuitive introduction to modern physics." },
@@ -81,6 +84,7 @@
       ]
     };
 
+    // Track the latest search and store the current application state
     let requestVersion = 0;
     let state = {
       view: 'descent',
@@ -94,9 +98,7 @@
       scrollProgress: 0
     };
 
-    
-    
-    
+  // Initialize the interface, animations, and default reading path
     document.addEventListener('DOMContentLoaded', async () => {
       loadBookcaseFromStorage();
       renderLevelSelectors();
@@ -114,12 +116,13 @@
       if (window.DiveAccount) window.DiveAccount.start();
     });
 
+    // Start with an empty bookcase and update its badge
     function loadBookcaseFromStorage() {
       
       state.bookcase = [];
       updateBookcaseBadge();
     }
-
+    // Save the bookcase locally and notify the account module of changes
     function saveBookcaseToStorage() {
       try {
         localStorage.setItem('dive_ai_bookcase_v1', JSON.stringify(state.bookcase));
@@ -133,14 +136,10 @@
       if (badge) badge.textContent = state.bookcase.length;
     }
 
-    
-    
-    
-    
-    
-    // This interaction was developed with help from ChatGPT.
     const asciiPointer = {x: -1000, y: -1000, active: false, revision: 0};
-    function initAsciiInteraction() {
+
+// Track the pointer position for the ASCII effect    
+function initAsciiInteraction() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       window.addEventListener('pointermove', event => {
         if (event.pointerType === 'touch') return;
@@ -156,8 +155,6 @@
       window.addEventListener('blur', clear);
     }
     
-    
-    // This character palette was developed with help from ChatGPT.
     const asciiPalettes = [
       ['.', ',', "'", '`'],
       [':', ';', '-', '~'],
@@ -165,6 +162,8 @@
       ['*', '+', 'x', 'o', '%'],
       ['#', '@', '&', '*', '%', 'W']
     ];
+
+   // Select an ASCII character based on brightness and position
     function chooseAsciiGlyph(light, x, y) {
       const band = Math.min(asciiPalettes.length - 1, Math.max(0, Math.floor(light * asciiPalettes.length)));
       const palette = asciiPalettes[band];
@@ -172,6 +171,7 @@
       return palette[seed % palette.length];
     }
 
+    // Calculate a smooth ripple around the pointer
     function asciiCursorRipple(x, y, now) {
       if (!asciiPointer.active) return null;
       const dx = x - asciiPointer.x, dy = y - asciiPointer.y;
@@ -189,7 +189,7 @@
               strength};
     }
 
-    
+    // Draw the animated ASCII ocean and darken it with depth
     function initAsciiOceanEngine() {
       const canvas = document.getElementById('ascii-ocean-canvas');
       const ctx = canvas.getContext('2d');
@@ -249,9 +249,7 @@
               : brightness > .15 ? [38,129,161,.46] : [114,188,213,.31];
             const symbol = chooseAsciiGlyph(brightness, col, row);
             const px = x + dx / 2, py = y + dy / 2;
-            const ripple = reducedMotion ? null : asciiCursorRipple(px, py, now);
-            
-            
+            const ripple = reducedMotion ? null : asciiCursorRipple(px, py, now);       
             const mix = (ripple?.strength || 0) * .28;
             const r = Math.round(base[0] + (167 - base[0]) * mix);
             const g = Math.round(base[1] + (243 - base[1]) * mix);
@@ -266,8 +264,7 @@
       requestAnimationFrame(draw);
     }
 
-    
-    
+   // Sample the bookcase image and render it as an underwater ASCII background
     function initBookcaseOcean() {
       const canvas = document.getElementById('ascii-bookcase-canvas');
       const ctx = canvas.getContext('2d');
@@ -348,8 +345,7 @@
       requestAnimationFrame(frame);
     }
 
-    
-    
+	  // Render the water surface in ASCII while keeping the sky clear
     function initAsciiSurface() {
       const canvas = document.getElementById('ascii-surface-canvas');
       const ctx = canvas.getContext('2d');
@@ -384,8 +380,6 @@
         const data = sampleContext.getImageData(0, 0, cols, rows).data;
         samples = [];
         for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-          // The photograph's water begins at y=380 of 816. Sampling in
-          // source coordinates keeps the sky clear at every screen shape.
           const imageY = sy + (y + .5) * sh / rows;
           const horizonY = source.height * (380 / 816);
           if (imageY < horizonY + 7 * sh / height) continue;
@@ -394,8 +388,6 @@
           const char = chooseAsciiGlyph(luminance / 255, x, y);
           const warm = luminance > 205 && y > rows * .42;
           const color = warm ? '255, 232, 183' : (y > rows * .58 ? '149, 241, 248' : '216, 240, 255');
-          
-          
           const seed = (Math.imul(x + 13, 73856093) ^ Math.imul(y + 19, 19349663)) >>> 0;
           const sparkle = luminance > 80 && seed % 3 === 0;
           const phase = (seed % 6283) / 1000;
@@ -409,8 +401,6 @@
         if (width !== lastWidth || height !== lastHeight) setup();
         const scroll = window.scrollY || 0;
         const surfaceVisible = loaded && state.view === 'descent' && scroll * .55 < height;
-        
-        
         const rippleFrame = surfaceVisible && !reduceSurfaceMotion && now - lastRippleFrame >= (asciiPointer.active ? 75 : 100);
         const pointerChanged = asciiPointer.revision !== lastPointerRevision;
         if (scroll !== lastScroll || state.view !== lastView || pointerChanged || rippleFrame) {
@@ -440,11 +430,9 @@
               ctx.font = '9px ui-monospace, SFMono-Regular, Menlo, monospace';
               ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
               for (const point of samples) {
-                const px = point.x * 9 + 4, py = point.y * 13 + 6;
-                
+                const px = point.x * 9 + 4, py = point.y * 13 + 6; 
                 
                 const ripple = reduceSurfaceMotion ? null : asciiCursorRipple(px, py - shift, now);
-                
                 
                 const wave = reduceSurfaceMotion ? 0 : (
                   Math.sin(point.x * .12 + point.y * .31 - now * .0018) +
@@ -462,7 +450,6 @@
                 ctx.fillStyle = `rgba(${point.color}, ${opacity})`;
                 ctx.fillText(glyph, px + waveDrift + (ripple?.dx || 0), py + (ripple?.dy || 0));
               }
-              
               
               const progress = Math.min(1, shift / height);
               const blend = progress * progress * (3 - 2 * progress);
@@ -488,8 +475,7 @@
       requestAnimationFrame(draw);
     }
 
-    
-    
+    // Draw and animate the underwater creatures
     function initAsciiCreatures() {
       const canvas = document.getElementById('ascii-creatures-canvas');
       const ctx = canvas.getContext('2d');
@@ -585,11 +571,6 @@
       }
       requestAnimationFrame(draw);
     }
-
-    
-
-    
-    
     
     function lerpColor(hex1, hex2, t) {
       const c1 = parseInt(hex1.slice(1), 16);
@@ -602,7 +583,8 @@
       return `rgb(${r}, ${g}, ${b})`;
     }
 
-    function updateScrollAtmosphere() {
+// Update the page atmosphere and depth indicator as the user scrolls    
+function updateScrollAtmosphere() {
       const root = document.documentElement;
       const gauge = document.getElementById('depth-gauge');
       const btnDescent = document.getElementById('nav-btn-descent');
@@ -621,7 +603,6 @@
       const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
       state.scrollProgress = progress;
-
       
       const isDeep = progress > 0.24;
       if (!isDeep) {
@@ -646,7 +627,6 @@
         btnBookcase.style.color = '#f4f6f0';
       }
 
-      
       const gaugeFill = document.getElementById('depth-gauge-progress');
       if (gaugeFill) {
         gaugeFill.style.height = `${Math.round(progress * 94)}%`;
@@ -685,7 +665,8 @@
       else scrollToMilestone('descent-stages-container');
     }
 
-    function initHorizontalRoster() {
+// Move the book roster horizontally as the user scrolls vertically    
+function initHorizontalRoster() {
       const section = document.getElementById('descent-stages-container');
       const pin = document.getElementById('roster-stage-pin');
       const viewport = document.getElementById('roster-viewport');
@@ -737,11 +718,9 @@
       window.addEventListener('resize', layout);
       new MutationObserver(() => requestAnimationFrame(layout)).observe(track, {childList:true});
       requestAnimationFrame(layout);
-    }
+    }    
 
-    
-    
-    
+    // Update the sliders and labels to match the selected levels
     function renderLevelSelectors() {
       for (const [kind, value] of [['current', state.currentLevel], ['target', state.targetLevel]]) {
         const slider = document.getElementById(`${kind}-level-slider`);
@@ -752,11 +731,13 @@
       }
     }
 
+    // Show the frontier message only when it is selected and visible books exist
     function updateFrontierVisibility() {
       const hasVisibleBooks = state.books.some(book => book.stageIndex >= state.currentLevel && book.stageIndex <= state.targetLevel);
       document.getElementById('frontier-footer').hidden = state.isLoading || state.targetLevel !== 3 || !hasVisibleBooks;
     }
 
+    // Set the starting level without exceeding the target level
     function setCurrentLevel(id) {
       state.currentLevel = Math.min(state.targetLevel, Math.max(0, Math.min(3, Number(id))));
       renderLevelSelectors();
@@ -768,6 +749,7 @@
       updateFrontierVisibility();
     }
 
+    // Set the target level without going below the starting level
     function setTargetLevel(id) {
       state.targetLevel = Math.max(state.currentLevel, Math.max(0, Math.min(3, Number(id))));
       renderLevelSelectors();
@@ -779,6 +761,7 @@
       updateFrontierVisibility();
     }
 
+    // Redistribute catalog results when the selected level range changes
     function redistributeSearchStages() {
       if (!state.isSearchResult || !state.books.length) return;
       const span = state.targetLevel - state.currentLevel + 1;
@@ -793,6 +776,7 @@
       saveBookcaseToStorage();
     }
 
+    // Update the visual summary of the selected depth range
     function updateSwimSpanUI() {
       const startPct = state.currentLevel * 25;
       const endPct = (state.targetLevel + 1) * 25;
@@ -811,9 +795,6 @@
 
       document.getElementById('swim-span-summary').textContent = summary;
     }
-
-    
-    
     
     function selectQuickTopic(topic) {
       document.getElementById('topic-input').value = topic;
@@ -829,6 +810,7 @@
       fetchReadingPath(inputVal, true);
     }
 
+    // Start a new path using curated books or an external search
     async function fetchReadingPath(topic, shouldScroll = false) {
       const requestId = ++requestVersion;
       const normalized = topic.trim().toLowerCase();
@@ -938,6 +920,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       }
     }
 
+   // Retry failed requests with increasing delays
     async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
       for (let attempt = 0; attempt <= retries; attempt++) {
         try {
@@ -962,6 +945,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       } finally { clearTimeout(timer); }
     }
 
+    // Search Open Library and Google Books, then use the first source with results
     async function fallbackToOpenLibrarySearch(topic, requestId) {
       const statusEl = document.getElementById('api-status-indicator');
       const encoded = encodeURIComponent(topic);
@@ -981,6 +965,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
             pages: d.volumeInfo.pageCount || null
           })) }))
       ];
+      
       // Respond as soon as a source has results. If both fail or are empty,
       // distinguish a failed connection from a confirmed empty search.
       const outcomes = tasks.map(task => task.then(value => ({ ok: true, ...value }), () => ({ ok: false })));
@@ -1041,7 +1026,6 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       return 'Catalog details unavailable.';
     }
 
-    
     function shortBookReason(reason) {
       const text = String(reason || '').replace(/\s+/g, ' ').trim();
       if (!text) return 'Catalog details unavailable.';
@@ -1053,6 +1037,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       return String(book.id || book.isbn || '').replace(/[^a-zA-Z0-9_-]/g, '');
     }
 
+    // Add books from the selected stages to the current bookcase
     function syncPathBooksToBookcase(books, topic) {
       if (!Array.isArray(books) || books.length === 0) return;
 
@@ -1108,7 +1093,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       }
     }
 
-    
+    // Look up missing page counts using Open Library
     async function enrichBooksWithOpenLibrary(books) {
       const enrichmentVersion = requestVersion;
       let updatedAnyPageCount = false;
@@ -1182,9 +1167,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       return state.bookcase.some(b => getBookId(b) === bookId);
     }
 
-
-    // These are selected channel examples, not a ranked list of the "best".
-    // Other topics search public Wikidata records and never fabricate channels.
+    // Store selected channels for the example topics
     const selectedChannels = {
       'quantum physics': [
         ['PBS Space Time','UC7_gcs09iThXybpVgjHZ_7g'],
@@ -1207,6 +1190,8 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
         ['OceanX','UC3_H98ZINzMGlNOT_jg1HDw']
       ]
     };
+
+    // Store additional resources for the example topics
     const selectedReadings = {
       'quantum physics': [
         {title:'Introduction to quantum physics', source:'OpenStax · textbook', url:'https://openstax.org/books/college-physics-2e/pages/29-introduction-to-quantum-physics'},
@@ -1226,8 +1211,6 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       ]
     };
     let resourceRequestVersion = -1;
-    // Set this to the deployed Cloudflare Worker URL. The YouTube API key stays
-    // in the Worker secret store and is never sent to visitors' browsers.
     const CHANNEL_API_URL = 'https://dive-ai-channel-api.dive-ai.workers.dev';
     let channelRequestSequence = 0;
     function resourceApi(base, params) {
@@ -1237,6 +1220,8 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
     function initials(name) {
       return String(name).split(/\s+/).filter(Boolean).slice(0,2).map(word => word[0].toUpperCase()).join('');
     }
+
+   // Display up to three channel links and their available images
     function renderChannels(channels, topic) {
       const row = document.getElementById('channel-row');
       const note = document.getElementById('channel-note');
@@ -1249,6 +1234,8 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(topic + ' educational channels')}`;
       note.innerHTML = safe.length >= 3 ? (topic.trim().toLowerCase() === 'roman law' ? 'Channels for historical context around Roman law.' : 'Selected channels to explore.') : `Couldn’t find three verified channel links for this topic. <a href="${searchUrl}" target="_blank" rel="noopener noreferrer">Explore channels on YouTube ↗</a>`;
     }
+
+    // Display up to three additional learning resources
     function renderReadings(items, topic) {
       const row = document.getElementById('resource-row');
       const note = document.getElementById('resource-note');
@@ -1263,6 +1250,8 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       const url = `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(topic)}`;
       note.innerHTML = items.length < 3 ? `Looking for more? <a href="${url}" target="_blank" rel="noopener noreferrer">Search Wikipedia ↗</a>` : 'Resources to help you find another way in.';
     }
+
+  	// Find channel IDs through Wikipedia and Wikidata records
     async function findChannelRecords(topic) {
       const search = await resourceApi('https://en.wikipedia.org/w/api.php', {
         action:'query', generator:'search', gsrsearch:topic + ' YouTube channel', gsrnamespace:'0', gsrlimit:'30', prop:'pageprops|pageimages', piprop:'thumbnail', pithumbsize:'100'
@@ -1282,6 +1271,8 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       }
       return found;
     }
+
+    // Request channel pictures from the Cloudflare Worker
     async function youtubeChannelPictures(channels) {
       if (!CHANNEL_API_URL) return channels;
       const ids = channels.map(channel => channel.id).filter(id => /^UC[A-Za-z0-9_-]{22}$/.test(id));
@@ -1296,6 +1287,8 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       const images = new Map(Object.entries(data.images || {}));
       return channels.map(channel => ({...channel, image:images.get(channel.id) || channel.image || ''}));
     }
+
+    // Load selected or discovered channels for the current topic
     async function loadTopicChannels(topic, version) {
       const sequence = ++channelRequestSequence;
       const current = () => version === requestVersion && sequence === channelRequestSequence;
@@ -1317,6 +1310,8 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       }
       return {connected:false, found:channels.length};
     }
+
+    // Load supporting resources for the current search
     async function ensureResources(topic, version) {
       if (resourceRequestVersion === version) return;
       resourceRequestVersion = version;
@@ -1340,6 +1335,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       }
     }
 
+    // Render the selected stages and their books
     function renderStages() {
       const container = document.getElementById('stages-list');
       const activeIndices = [];
@@ -1379,6 +1375,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       setTimeout(updateScrollAtmosphere, 60);
     }
 
+    // Build a book card with its cover, details, and fallback artwork
     function renderBookCard(book, meta, idx) {
       const cleanIsbn = String(book.isbn || '').replace(/[^0-9X]/gi, '');
       const bookId = getBookId(book);
@@ -1491,9 +1488,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       `;
     }
 
-    
-    
-    
+    // Switch between the learning path and bookcase views
     function switchView(viewName) {
       state.view = viewName;
       const descentEl = document.getElementById('view-descent');
@@ -1530,6 +1525,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       if (window.refreshRoster) window.refreshRoster();
     }
 
+    // Add or remove a book from the bookcase
     function toggleBookInBookcase(bookObj) {
       const existingIdx = state.bookcase.findIndex(b => getBookId(b) === getBookId(bookObj));
       if (existingIdx >= 0) {
@@ -1547,6 +1543,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       renderStages();
     }
 
+    // Move a book between the reading and finished shelves
     function toggleBookFinishedStatus(bookId) {
       const item = state.bookcase.find(b => getBookId(b) === bookId);
       if (!item) return;
@@ -1560,6 +1557,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       );
     }
 
+    // Remove a book and refresh the bookcase
     function removeBookFromBookcase(bookId) {
       const item = state.bookcase.find(b => getBookId(b) === bookId);
       state.bookcase = state.bookcase.filter(b => getBookId(b) !== bookId);
@@ -1568,6 +1566,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       if (item) showToast(`Removed "${item.title}"`);
     }
 
+    // Update the shelves and collection statistics
     function renderBookcase() {
       const readingBooks = state.bookcase.filter(b => b.status !== 'finished');
       const finishedBooks = state.bookcase.filter(b => b.status === 'finished');
@@ -1614,6 +1613,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       }
     }
 
+    // Build a card for a book on a shelf
     function renderShelfItemCard(book, isFinished) {
       const cleanIsbn = String(book.isbn || '').replace(/[^0-9X]/gi, '');
       const bookId = getBookId(book);
@@ -1694,11 +1694,10 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
         </div>
       `;
     }
-
-    
-    
-    
+  
     let toastTimer = null;
+
+    // Show the temporary message
     function showToast(msg) {
       const banner = document.getElementById('toast-banner');
       const text = document.getElementById('toast-message');
@@ -1713,6 +1712,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
       }, 2600);
     }
 
+    // Escape text before inserting it into HTML
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -1720,8 +1720,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
-  
-
+// Share the current path with the account module and restore saved progress
 window.DiveAccountBridge = {
   snapshot() { return {topic: state.topic, currentLevel: state.currentLevel, targetLevel: state.targetLevel, bookcase: state.bookcase}; },
   async restore(saved) {
