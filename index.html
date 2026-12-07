@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#000000" />
   <title>Dive AI — Interactive ASCII Ocean</title>
 
-  <!-- Google Fonts: Instrument Serif, Playfair Display & Plus Jakarta Sans -->
+  <!-- Load the fonts used by the site -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -41,10 +41,10 @@
 </head>
 
 <body>
-  <!-- Cold-Press Gouache Paper Grain Overlay -->
+  <!-- Add a grainy overlay -->
   <div class="gouache-paper-tooth"></div>
 
-  <!-- Unified Painterly Gouache & Watercolor Canvas -->
+  <!-- Draw the ocean, surface, bookcase, and creatures on separate canvases -->
   <canvas id="painterly-ocean-canvas" aria-hidden="true"></canvas>
   <canvas id="ascii-ocean-canvas" aria-hidden="true"></canvas>
   <canvas id="ascii-bookcase-canvas" aria-hidden="true"></canvas>
@@ -52,7 +52,7 @@
   <canvas id="ascii-creatures-canvas" aria-hidden="true"></canvas>
   <div id="roster-darkness" aria-hidden="true"></div>
 
-  <!-- Top Navigation Bar -->
+  <!-- Show the logo and navigation controls -->
   <header class="fixed top-0 left-0 right-0 z-30 px-5 sm:px-10 py-4 flex items-center justify-between transition-all duration-300" id="top-navbar">
     <button onclick="openDiveStory()" aria-label="Dive AI: open the diver story" class="dive-logo-button group text-left focus:outline-none">
       <img class="dive-brand-logo" alt="DIVE" src="images/dive-logo.svg" />
@@ -60,7 +60,7 @@
     </button>
 
     <nav class="flex items-center gap-2 sm:gap-3">
-      <!-- Subtle Future Account Sync Pill -->
+      <!-- Keep the account-sync placeholder hidden -->
       <div class="relative group hidden" aria-hidden="true">
         <button type="button" id="account-sync-pill" class="px-3.5 py-1.5 rounded-full text-xs adaptive-glass flex items-center gap-1.5 transition cursor-default" style="color: var(--ink-secondary);">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-600/80"></span>
@@ -71,7 +71,7 @@
         </div>
       </div>
 
-      <!-- View Switcher Pills -->
+      <!-- Switch between the learning path and bookcase -->
       <div class="flex items-center p-1 rounded-full adaptive-glass">
         <button
           id="nav-btn-descent"
@@ -93,12 +93,14 @@
     </nav>
   </header>
 
-  <!-- Right-Side Vertical Hairline Depth Gauge (Visible on Descent View) -->
+  <!-- Show depth milestones and let users navigate between them -->
   <aside id="depth-gauge" class="fixed right-3 sm:right-7 top-1/2 -translate-y-1/2 z-30 hidden sm:flex flex-col items-end select-none">
     <div class="relative flex flex-col justify-between h-[350px] pr-4">
-      <!-- Vertical hairline -->
+      
+      <!-- Show the depth track -->
       <div id="gauge-track" class="absolute right-[5px] top-2 bottom-2 w-[1px] bg-current opacity-30 transition-colors"></div>
-      <!-- Active depth progress fill -->
+
+      <!-- Show progress along the depth track -->
       <div id="depth-gauge-progress" class="absolute right-[4.5px] top-2 w-[2px] bg-current transition-all duration-150" style="height: 0%;"></div>
 
       <button onclick="scrollToMilestone('hero-surface')" data-milestone="0" class="depth-node group flex items-center gap-3 text-right focus:outline-none">
@@ -123,7 +125,7 @@
     </div>
   </aside>
 
-  <!-- View 1: The Descent (Main page) -->
+  <!-- Show the main learning path -->
   <main id="view-descent" class="relative z-[1]">
 
     <section id="hero-surface" class="relative pt-28 sm:pt-36 pb-16 sm:pb-20 px-5 sm:px-8">
@@ -179,7 +181,7 @@
       </div>
     </section>
 
-    <!-- Before the descent: "HOW FAR DO YOU WANT TO SWIM?" -->
+    <!-- Let users choose their starting level and goal -->
     <section class="relative max-w-4xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-24">
       <div class="text-center">
         <p class="text-[11px] uppercase tracking-[0.22em] font-semibold mb-1.5" style="color: var(--ink-muted);">
@@ -193,7 +195,8 @@
         </p>
 
         <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 text-left">
-          <!-- Where I am (Current Level) -->
+          
+          <!-- Set the starting level -->
           <div class="adaptive-glass rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between mb-3">
               <span class="text-[11px] uppercase tracking-[0.18em] font-semibold" style="color: var(--ink-muted);">Where I am</span>
@@ -205,7 +208,7 @@
             </div>
           </div>
 
-          <!-- Where I want to be (Target Goal) -->
+          <!-- Set the target level -->
           <div class="adaptive-glass rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between mb-3">
               <span class="text-[11px] uppercase tracking-[0.18em] font-semibold" style="color: var(--ink-muted);">Where I want to be</span>
@@ -220,7 +223,7 @@
 
         <p id="spectrum-help" class="mt-3 text-xs" style="color: var(--ink-secondary);">Drag each marker to set your starting point and goal. Your starting point can’t be deeper than your goal.</p>
 
-        <!-- Minimal Depth-Span Indicator & Begin Descent Action -->
+        <!-- Summarize the selected range and begin the descent -->
         <div class="mt-6 max-w-xl mx-auto px-2">
           <div class="flex items-center justify-between text-[11px] mb-1.5" style="color: var(--ink-secondary);">
             <span>Shore &amp; Shallows</span>
@@ -245,7 +248,7 @@
       </div>
     </section>
 
-    <!-- Depth stages and books  -->
+    <!-- Provide a container for the generated book stages -->
     <section id="descent-stages-container" class="relative roster-static">
       <div id="roster-stage-pin">
         <div class="roster-caption text-center">
@@ -263,6 +266,7 @@
       </div>
     </section>
 
+    <!-- Show channels and other resources for the current topic -->
     <section id="resources-section" hidden aria-labelledby="resources-title">
       <div class="resources-inner">
         <div class="resources-heading">
@@ -283,7 +287,7 @@
       </div>
     </section>
 
-    <!-- Footer ("YOU'VE REACHED THE FRONTIER.") -->
+    <!-- Show the frontier message when the selected path reaches it -->
     <footer id="frontier-footer" hidden class="relative pt-24 pb-28 px-5 sm:px-8 text-center overflow-hidden">
       <div class="max-w-2xl mx-auto relative z-10">
         <h2 class="font-serif text-4xl sm:text-5xl text-[#f4f6f0] font-normal tracking-tight">
@@ -311,10 +315,11 @@
     </footer>
   </main>
 
-  <!-- View 2: Bookcase subpage -->
+  <!-- Show the bookcase view -->
   <section id="view-bookcase" class="hidden relative z-[1] min-h-screen pt-28 pb-24 px-5 sm:px-8 text-[#f4f6f0]">
     <div class="max-w-5xl mx-auto">
-      <!-- Top Back Link & Header -->
+      
+      <!-- Return to the path and summarize the collection -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/15">
         <div>
           <button onclick="switchView('descent')" class="inline-flex items-center gap-1.5 text-xs text-sky-200 hover:text-white mb-3 transition">
@@ -342,7 +347,7 @@
         </div>
       </div>
 
-      <!-- Future Account Sync & Learning Telemetry Preview Card -->
+      <!-- Summarize progress for the current collection -->
       <div class="mt-8 deep-water-glass rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
         <div class="space-y-1 max-w-xl">
           <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-teal-300 font-semibold">
@@ -373,7 +378,7 @@
         </div>
       </div>
 
-      <!-- Shelf 1: CURRENTLY EXPLORING -->
+      <!-- Show books currently being explored -->
       <div class="mt-12">
         <div class="flex items-center justify-between mb-6">
           <div class="flex items-center gap-3">
@@ -387,7 +392,7 @@
         </div>
       </div>
 
-      <!-- Shelf 2: FINISHED SHELF -->
+      <!-- Show finished books -->
       <div class="mt-16 pt-12 border-t border-white/15">
         <div class="flex items-center justify-between mb-6">
           <div class="flex items-center gap-3">
@@ -401,6 +406,7 @@
       </div>
     </div>
   </section>
+
   <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
     <div class="deep-water-glass px-5 py-2.5 rounded-full text-xs sm:text-sm text-white shadow-2xl flex items-center gap-2 border border-sky-300/30">
       <span class="w-2 h-2 rounded-full bg-teal-300"></span>
@@ -408,7 +414,7 @@
     </div>
   </div>
 
-  <!-- Scrollable story, opened by the Dive logo. -->
+  <!-- Open the scrollable backstory from the logo -->
   <section id="dive-story" class="dive-story" role="dialog" aria-modal="true" aria-label="The diver's story" hidden>
     <div class="dive-story-scroller" tabindex="0" aria-label="Scroll to read the diver's story">
       <div class="dive-story-track">
@@ -435,6 +441,7 @@
     </div>
   </section>
 
+    <!-- Load Supabase, account settings, page logic, and the backstory -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="account-config.js"></script>
     <script src="account.js"></script>
@@ -442,4 +449,3 @@
     <script src="story.js"></script>
 </body>
 </html>
-
