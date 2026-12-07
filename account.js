@@ -247,7 +247,8 @@
     $('dive-account-button').textContent = user ? 'Account' : 'Log in';
     $('dive-account-logged-out').hidden = !!user;
     $('dive-account-logged-in').hidden = !user;
-    $('dive-account-email').textContent = user?.email \vert{}\vert{} '';$('dive-checkin').hidden = !user;
+    $('dive-account-email').textContent = user?.email || '';
+    $('dive-checkin').hidden = !user;
      $('dive-checkin').textContent = days.includes(today) ? 'Learned today ✓' : 'I learned today';
   }
 
