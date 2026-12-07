@@ -248,5 +248,99 @@
     $('dive-account-logged-out').hidden = !!user;
     $('dive-account-logged-in').hidden = !user;
     $('dive-account-email').textContent = user?.email \vert{}\vert{} '';$('dive-checkin').hidden = !user;
-    $('dive-checkin').disabled = days.includes(today
+     $('dive-checkin').textContent = days.includes(today) ? 'Learned today ✓' : 'I learned today';
+  }
 
+  function message(text) { $('dive-account-message').textContent = text; }
+  function configured() { return !!(cfg.url && cfg.publishableKey && window.supabase); }
+  function profile(snapshot, id) { return {user_id:id, topic:snapshot.topic, current_level:snapshot.currentLevel, target_level:snapshot.targetLevel, bookcase:snapshot.bookcase, updated_at:new Date().toISOString()}; }
+  
+  // Save profile changes in order
+  function queueSave(snapshot, id) {
+    writeQueue = writeQueue.catch(() => {}).then(async () => {
+      const { error } = await client.from('dive_profiles').upsert(profile(snapshot, id));
+      if (error) throw error;
+    }).catch(error => { console.error('Dive account save failed', error); if (user?.id === id) message('Could not save your bookcase. Please check your connection.'); });
+  }
+
+  // Load the user's saved path and check-in dates
+  async function loadUser(nextUser) {
+    const current = ++generation; clearTimeout(saveTimer); saveTimer = null;
+    if (user && nextUser?.id !== user.id) await writeQueue;
+    if (current !== generation) return;
+    user = nextUser; days = []; hydration = true; refresh();
+    if (!user) { await window.DiveAccountBridge.reset(); if (current === generation) hydration = false; return; }
+    const id = user.id;
+    try {
+      const [p, d] = await Promise.all([client.from('dive_profiles').select('*').eq('user_id',id).maybeSingle(), client.from('dive_learning_days').select('learning_date').eq('user_id',id)]);
+      if (p.error) throw p.error; if (d.error) throw d.error;
+      if (current !== generation) return;
+      days = (d.data || []).map(row => row.learning_date);
+      if (p.data) await window.DiveAccountBridge.restore({topic:p.data.topic, currentLevel:p.data.current_level, targetLevel:p.data.target_level, bookcase:p.data.bookcase});
+      else queueSave(window.DiveAccountBridge.snapshot(), id);
+      if (current === generation) { hydration = false; refresh(); }
+    } catch (error) {
+      console.error('Dive account load failed', error);
+      hydration = true; message('Could not load your saved account. Please check setup and try again.');
+      account.showModal();
+    }
+  }
+
+  // Sign up or log in using Supabase Auth
+  async function authenticate(signup) {
+    if (!configured() || !client) { message('Account setup is not finished yet. Please try again later.'); return; }
+    const email = $('dive-email').value.trim(), password = $('dive-password').value;
+    if (!email || password.length < 6 || !$('dive-email').validity.valid) { message('Enter a valid email and a password of at least six characters.'); return; }
+    message(signup ? 'Creating your account…' : 'Signing you in…');
+    let result;
+    try {
+      result = signup ? await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin + location.pathname}}) : await client.auth.signInWithPassword({email,password});
+    } catch (error) { message('Could not connect. Please try again.'); return; }
+    if (result.error) { message(result.error.message); return; }
+    $('dive-password').value = '';
+    if (signup && !result.data.session) { message('Check your email to confirm your account, then log in.'); return; }
+    message(''); account.close();
+  }
+  $('dive-account-button').addEventListener('click', () => { message(''); account.showModal(); });
+  $('dive-auth-form').addEventListener('submit', event => { event.preventDefault(); authenticate(false); });
+  $('dive-signup').addEventListener('click', () => authenticate(true));
+  $('dive-signout').addEventListener('click', async () => { clearTimeout(saveTimer); if (user && !hydration) queueSave(window.DiveAccountBridge.snapshot(), user.id); await writeQueue; const {error} = await client.auth.signOut(); if(error) message(error.message); else { message(''); account.close(); } });
+  $('dive-streak-button').addEventListener('click', () => { refresh(); streak.showModal(); fireworks.start(); });
+  streak.addEventListener('close', () => fireworks.stop());
+  [account,streak].forEach(dialog => dialog.querySelector('.dive-account-close').addEventListener('click', () => dialog.close()));
+  
+  // Record one learning check-in per local calendar day
+  $('dive-checkin').addEventListener('click', async () => {
+    if (!user || days.includes(localDay())) return;
+    const id = user.id, date = localDay(); $('dive-checkin').disabled = true;
+    const {error} = await client.from('dive_learning_days').insert({user_id:id,learning_date:date});
+    if (error && error.code !== '23505') { $('dive-checkin').disabled = false; message('Could not save today. Please try again.'); account.showModal(); return; }
+    if (user?.id === id) { days.push(date); refresh(); }
+  });
+
+  // Connect account state and local path changes to Supabase
+  window.DiveAccount = {
+    async start() {
+      if (started) return; started = true; refresh();
+      if (!configured()) return;
+      client = window.supabase.createClient(cfg.url, cfg.publishableKey);
+      client.auth.onAuthStateChange((event, session) => {
+        if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
+          const next = session?.user || null;
+          if (event === 'INITIAL_SESSION' && !next) return;
+          if (next?.id === user?.id && event !== 'INITIAL_SESSION') return;
+          setTimeout(() => { authQueue = authQueue.then(() => loadUser(next)).catch(error => console.error('Dive account state failed', error)); }, 0);
+        }
+      });
+    },
+
+    // Wait briefly before saving the latest path changes
+    onLocalChange() {
+      refresh();
+      if (!user || hydration) return;
+      clearTimeout(saveTimer);
+      const id = user.id;
+      saveTimer = setTimeout(() => { if (user?.id === id && !hydration) queueSave(window.DiveAccountBridge.snapshot(),id); }, 700);
+    }
+  };
+})();
