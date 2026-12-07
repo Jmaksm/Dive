@@ -136,7 +136,7 @@
   const controls = document.createElement('div');
   controls.className = 'dive-account-controls';
   controls.innerHTML = `<button id="dive-checkin" class="dive-account-control" type="button" hidden>I learned today</button>
-    <button id="dive-streak-button" class="dive-account-control dive-aquarium-button" type="button" aria-label="Open your learning streak"><span class="dive-aquarium-mini" aria-hidden="true">✦*</span><span id="dive-streak-badge">0</span><span>days</span></button>
+    <button id="dive-streak-button" class="dive-account-control dive-aquarium-button" type="button" aria-label="Open your learning streak"><span id="dive-streak-badge">0</span><span id="dive-streak-unit">days!</span></button>
     <button id="dive-account-button" class="dive-account-control" type="button">Log in</button>`;
   nav.append(controls);
 
@@ -238,6 +238,7 @@
     const dayWord = count === 1 ? 'day' : 'days';
 
     $('dive-streak-badge').textContent = count;
+    $('dive-streak-unit').textContent = `${dayWord}!`;
     $('dive-streak-number').textContent = `${count} ${dayWord} of your ${topic} dive, bravo!`;
     $('dive-streak-dates').textContent = !user
       ? 'Log in to start your streak'
