@@ -1,6 +1,10 @@
+# Worker name and entry-point file
 name = "dive-ai-channel-api"
 main = "src/index.js"
+
+# Cloudflare runtime behavior version
 compatibility_date = "2026-12-05"
 
+# Website origin permitted to access the Worker
 [vars]
 ALLOWED_ORIGINS = "https://jmaksm.github.io"
