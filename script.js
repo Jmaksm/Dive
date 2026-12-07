@@ -1,4 +1,3 @@
-
 // Define the learning levels available on the sliders 
 const LEVELS = [
       'Hardly heard of it',
