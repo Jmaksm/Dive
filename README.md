@@ -1,10 +1,10 @@
-# Dive AI
+# Dive
 
 **Creator:** Julia Maksimowicz  
 **Video:** https://youtu.be/HccpcRXOxmE 
 **Live site:** https://jmaksm.github.io/Dive/
 
-Dive AI is a website for learners who want a place to begin exploring a subject. Choose a topic and a starting and desired level to view a staged reading path. The path includes books with brief descriptions, a bookcase, YouTube channels, and other resources. The page grows darker as the user scrolls, making the progression feel like a dive. Clicking the logo opens a short ASCII story about curiosity to inspire a student.
+Dive is a website for learners who want a place to begin exploring a subject. Choose a topic and a starting and desired level to view a staged reading path. The path includes books with brief descriptions, a bookcase, YouTube channels, and other resources. The page grows darker as the user scrolls, making the progression feel like a dive. Clicking the logo opens a short ASCII story about curiosity to inspire a student.
 
 Example subjects have curated suggestions. For other subjects the application searches external book catalogs, so suggestions and cover availability vary. The displayed stages are a presentation of search results.
 
