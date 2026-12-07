@@ -1,4 +1,3 @@
-  const apiKey = ""; 
 
 // Define the learning levels available on the sliders 
 const LEVELS = [
@@ -668,7 +667,6 @@ function updateScrollAtmosphere() {
 // Move the book roster horizontally as the user scrolls vertically    
 function initHorizontalRoster() {
       const section = document.getElementById('descent-stages-container');
-      const pin = document.getElementById('roster-stage-pin');
       const viewport = document.getElementById('roster-viewport');
       const track = document.getElementById('stages-list');
       const darkness = document.getElementById('roster-darkness');
@@ -842,99 +840,13 @@ function initHorizontalRoster() {
         return;
       }
 
-      // This standalone file has no built-in API key. Search Open Library directly
-      // unless a developer has explicitly configured a Gemini key.
       state.isLoading = true;
-      statusEl.textContent = apiKey ? "Charting your path..." : "Searching Open Library...";
+      statusEl.textContent = "Searching Open Library...";
       renderLoadingSkeletons();
-      if (!apiKey) {
-        await fallbackToOpenLibrarySearch(topic, requestId);
-        return;
-      }
-
-      try {
-        const prompt = `Curate an authoritative, real, non-fiction/educational reading curriculum for learning "${topic}" across 4 progressive depth levels:
-- stageIndex 0: Beginner / First Glimpses (accessible, intuitive overview)
-- stageIndex 1: Intermediate / Applying Concepts (practical frameworks & canonical introductions)
-- stageIndex 2: Advanced / Structural Mastery (comprehensive textbooks or deep-dive treatises)
-- stageIndex 3: Frontier / Edge of Knowledge (seminal foundational works or cutting-edge synthesis)
-
-Provide exactly 2 real, well-known published books per stage (8 books total).
-CRITICAL: Every book MUST be a real published book with its genuine, accurate 13-digit ISBN (digits only, e.g. "9780393355949"), accurate author name, realistic page count, and a specific reason of at most five words why it fits that depth stage.`;
-
-        const payload = {
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: {
-              type: "ARRAY",
-              items: {
-                type: "OBJECT",
-                properties: {
-                  stageIndex: { type: "INTEGER" },
-                  title: { type: "STRING" },
-                  author: { type: "STRING" },
-                  isbn: { type: "STRING" },
-                  pages: { type: "INTEGER" },
-                  reason: { type: "STRING" }
-                },
-                required: ["stageIndex", "title", "author", "isbn", "pages", "reason"]
-              }
-            }
-          }
-        };
-
-        const response = await fetchWithBackoff(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          }
-        );
-
-        const data = await response.json();
-        if (requestId !== requestVersion) return;
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) throw new Error("Empty response from Gemini");
-
-        const parsedBooks = JSON.parse(rawText).map(b => ({
-          ...b,
-          stageIndex: Math.min(3, Math.max(0, Number(b.stageIndex) || 0)),
-          isbn: String(b.isbn || "").replace(/[^0-9X]/gi, '') || "9780140449136",
-          pages: Number(b.pages) || 280
-        }));
-
-        state.books = parsedBooks;
-        state.isLoading = false;
-        statusEl.textContent = "Curated via Gemini & Open Library";
-        updateFrontierVisibility();
-        syncPathBooksToBookcase(state.books, topic);
-        renderStages();
-        enrichBooksWithOpenLibrary(state.books);
-
-      } catch (err) {
-        
-        if (requestId !== requestVersion) return;
-        await fallbackToOpenLibrarySearch(topic, requestId);
-      }
+      await fallbackToOpenLibrarySearch(topic, requestId);
     }
 
-   // Retry failed requests with increasing delays
-    async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
-      for (let attempt = 0; attempt <= retries; attempt++) {
-        try {
-          const res = await fetch(url, options);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res;
-        } catch (err) {
-          if (attempt === retries) throw err;
-          await new Promise(r => setTimeout(r, delay * Math.pow(2, attempt)));
-        }
-      }
-    }
-
-    // Search both public catalogs. Books without ISBNs are still valid results.
+    // Fetch JSON with a timeout.
     async function searchJson(url) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 10000);
@@ -1362,7 +1274,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
 
             <!-- Floating Book Volumes Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 max-w-3xl mx-auto">
-              ${stageBooks.length ? stageBooks.map((book, bIdx) => renderBookCard(book, meta, bIdx)).join('') : '<p class="col-span-full text-center text-sm text-sky-100/70">No books in this stage yet.</p>'}
+              ${stageBooks.length ? stageBooks.map(book => renderBookCard(book, meta)).join('') : '<p class="col-span-full text-center text-sm text-sky-100/70">No books in this stage yet.</p>'}
             </div>
           </div>
         `;
@@ -1373,7 +1285,7 @@ CRITICAL: Every book MUST be a real published book with its genuine, accurate 13
     }
 
     // Build a book card with its cover, details, and fallback artwork
-    function renderBookCard(book, meta, idx) {
+    function renderBookCard(book, meta) {
       const cleanIsbn = String(book.isbn || '').replace(/[^0-9X]/gi, '');
       const bookId = getBookId(book);
       const coverUrl = book.coverId ? `https://covers.openlibrary.org/b/id/${Number(book.coverId)}-M.jpg?default=false` : cleanIsbn ? `https://covers.openlibrary.org/b/isbn/${cleanIsbn}-M.jpg?default=false` : '';
